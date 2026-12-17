@@ -3,7 +3,7 @@ from django.views.decorators.csrf import csrf_exempt
 from .views import (
     LoginView, LogoutView, SessionView, MeView, ChangePasswordView,
     ServiceViewSet, DestinationViewSet, PackageViewSet, ExpertViewSet,
-    ArticleCategoryViewSet, ArticleViewSet, FAQViewSet, TestimonialViewSet,
+    ArticleCategoryViewSet, ArticleViewSet, FAQViewSet, TestimonialViewSet, VideoTestimonialViewSet,
     ConsultationViewSet, ConsultationPublicView, ContactMessageViewSet,
     ContactMessagePublicView, StatsView, SiteDataView, SettingsView,
     LegalDetailView, PaymentsViewSet, UploadView, ConsultationUpdateStatusView,

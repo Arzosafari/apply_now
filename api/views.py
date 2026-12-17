@@ -16,13 +16,13 @@ import json
 
 from .models import (
     Admin, AdminSession, Service, Destination, Package, Expert, ArticleCategory, Article,
-    FAQ, Testimonial, Consultation, ConsultationNote, ContactMessage,
+    FAQ, Testimonial, VideoTestimonial, Consultation, ConsultationNote, ContactMessage,
     Payment, SiteSetting, LegalPage, ActivityLog, DAADProgram, StudyProgram
 )
 from .serializers import (
     AdminSerializer, ServiceSerializer, DestinationSerializer, PackageSerializer,
     ExpertSerializer, ArticleCategorySerializer, ArticleSerializer, FAQSerializer,
-    TestimonialSerializer, ConsultationSerializer, ConsultationNoteSerializer,
+    TestimonialSerializer, VideoTestimonialSerializer, ConsultationSerializer, ConsultationNoteSerializer,
     ContactMessageSerializer, PaymentSerializer, SiteSettingSerializer,
     LegalPageSerializer, ActivityLogSerializer, ConsultationCreateSerializer,
     ContactMessageCreateSerializer, LoginSerializer, DAADProgramSerializer, StudyProgramSerializer
