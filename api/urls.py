@@ -60,6 +60,9 @@ urlpatterns = [
     path('admin/faqs/<int:pk>', csrf_exempt(FAQViewSet.as_view({'get': 'retrieve', 'patch': 'partial_update', 'delete': 'destroy'})), name='admin-faq-detail'),
     path('admin/testimonials', csrf_exempt(TestimonialViewSet.as_view({'get': 'list', 'post': 'create'})), name='admin-testimonials'),
     path('admin/testimonials/<int:pk>', csrf_exempt(TestimonialViewSet.as_view({'get': 'retrieve', 'patch': 'partial_update', 'delete': 'destroy'})), name='admin-testimonial-detail'),
+    path('admin/video-testimonials', csrf_exempt(VideoTestimonialViewSet.as_view({'get': 'list', 'post': 'create'})), name='admin-video-testimonials'),
+    path('admin/video-testimonials/<int:pk>', csrf_exempt(VideoTestimonialViewSet.as_view({'get': 'retrieve', 'patch': 'partial_update', 'delete': 'destroy'})), name='admin-video-testimonial-detail'),
+    path('public/video-testimonials', VideoTestimonialViewSet.as_view({'get': 'list'}), name='public-video-testimonials'),
 
     # DAAD Programs
     path('admin/daad-programs', csrf_exempt(DAADProgramViewSet.as_view({'get': 'list', 'post': 'create'})), name='admin-daad-programs'),

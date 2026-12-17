@@ -40,6 +40,7 @@ const COUNTRIES = [
   { value: 'usa', label: 'United States' },
   { value: 'netherlands', label: 'Netherlands' },
   { value: 'france', label: 'France' },
+  { value: 'italy', label: 'Italy' },
   { value: 'sweden', label: 'Sweden' },
   { value: 'norway', label: 'Norway' },
   { value: 'finland', label: 'Finland' },

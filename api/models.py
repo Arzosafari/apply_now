@@ -329,6 +329,26 @@ class Testimonial(models.Model):
         ordering = ['sort_order', 'id']
 
 
+class VideoTestimonial(models.Model):
+    name = models.CharField(max_length=255)
+    country = models.CharField(max_length=255, default='')
+    service_en = models.CharField(max_length=255, default='')
+    service_fa = models.CharField(max_length=255, default='')
+    description_en = models.TextField(blank=True, null=True)
+    description_fa = models.TextField(blank=True, null=True)
+    video_url = models.URLField(max_length=1000, blank=True, null=True)
+    video_file = models.FileField(upload_to='videos/testimonials/', blank=True, null=True)
+    thumbnail = models.ImageField(upload_to='videos/thumbnails/', blank=True, null=True)
+    published = models.BooleanField(default=True)
+    sort_order = models.IntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'video_testimonials'
+        ordering = ['sort_order', 'id']
+
+
 class Consultation(models.Model):
     STATUS_CHOICES = [
         ('pending', 'Pending'),
@@ -512,6 +532,7 @@ class StudyProgram(models.Model):
         ('usa', 'United States'),
         ('netherlands', 'Netherlands'),
         ('france', 'France'),
+        ('italy', 'Italy'),
         ('sweden', 'Sweden'),
         ('norway', 'Norway'),
         ('finland', 'Finland'),

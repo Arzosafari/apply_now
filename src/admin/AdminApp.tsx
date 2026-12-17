@@ -56,15 +56,11 @@ export function AdminApp() {
               <Route path="messages" element={<MessagesPage />} />
               <Route path="services" element={<ResourceManager config={resourceConfigs.services} />} />
               <Route path="destinations" element={<ResourceManager config={resourceConfigs.destinations} />} />
-              <Route path="packages" element={<ResourceManager config={resourceConfigs.packages} />} />
               <Route path="experts" element={<ResourceManager config={resourceConfigs.experts} />} />
-              <Route path="articles" element={<ResourceManager config={resourceConfigs.articles} />} />
-              <Route path="categories" element={<ResourceManager config={resourceConfigs.categories} />} />
-              <Route path="faqs" element={<ResourceManager config={resourceConfigs.faqs} />} />
               <Route path="testimonials" element={<ResourceManager config={resourceConfigs.testimonials} />} />
+              <Route path="video-testimonials" element={<ResourceManager config={resourceConfigs['video-testimonials']} />} />
               <Route path="study-programs" element={<ResourceManager config={resourceConfigs['study-programs']} />} />
               <Route path="settings" element={<SettingsPage />} />
-              <Route path="legal" element={<LegalAdminPage />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="*" element={<AdminNotFound />} />
             </Route>

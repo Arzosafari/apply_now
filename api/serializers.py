@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from .models import (
     Admin, Service, Destination, Package, Expert, ArticleCategory, Article,
-    FAQ, Testimonial, Consultation, ConsultationNote, ContactMessage,
+    FAQ, Testimonial, VideoTestimonial, Consultation, ConsultationNote, ContactMessage,
     Payment, SiteSetting, LegalPage, ActivityLog, DAADProgram, StudyProgram
 )
 import json
@@ -289,6 +289,12 @@ class FAQSerializer(serializers.ModelSerializer):
 class TestimonialSerializer(serializers.ModelSerializer):
     class Meta:
         model = Testimonial
+        fields = '__all__'
+
+
+class VideoTestimonialSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = VideoTestimonial
         fields = '__all__'
 
 

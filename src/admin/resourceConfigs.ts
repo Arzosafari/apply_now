@@ -552,6 +552,48 @@ const testimonialConfig: ResourceConfig = {
   ],
 };
 
+const videoTestimonialConfig: ResourceConfig = {
+  resource: 'video-testimonials',
+  title: 'Video Testimonials',
+  singular: 'Video Testimonial',
+  description: 'Upload and manage client video testimonials.',
+  titleField: 'name',
+  searchFields: ['name', 'country', 'service_en', 'service_fa'],
+  columns: [
+    { key: 'name', label: 'Client name' },
+    { key: 'country', label: 'Country' },
+    { key: 'service_en', label: 'Service' },
+    { key: 'published', label: 'Published', type: 'boolean' },
+    { key: 'sort_order', label: 'Order', type: 'number' },
+  ],
+  defaultValues: {
+    name: '',
+    country: '',
+    service_en: '',
+    service_fa: '',
+    description_en: '',
+    description_fa: '',
+    video_url: '',
+    video_file: null,
+    thumbnail: null,
+    published: false,
+    sort_order: 0,
+  },
+  fields: [
+    { name: 'name', label: 'Client name', type: 'text', section: 'basics', required: true },
+    { name: 'country', label: 'Country', type: 'text', section: 'basics' },
+    { name: 'published', label: 'Published', type: 'checkbox', section: 'basics' },
+    { name: 'sort_order', label: 'Display order', type: 'number', section: 'basics' },
+    { name: 'video_url', label: 'Video URL (YouTube, Vimeo, etc.)', type: 'text', section: 'video', span: 2, placeholder: 'https://youtube.com/watch?v=...' },
+    { name: 'video_file', label: 'Upload video file', type: 'image', section: 'video', span: 2, nullable: true },
+    { name: 'thumbnail', label: 'Thumbnail image', type: 'image', section: 'video', span: 2, nullable: true },
+    { name: 'service_en', label: 'Service (English)', type: 'text', section: 'en', span: 2 },
+    { name: 'service_fa', label: 'Service (Persian)', type: 'text', section: 'fa', span: 2 },
+    { name: 'description_en', label: 'Description (English)', type: 'textarea', section: 'en', rows: 4, span: 2 },
+    { name: 'description_fa', label: 'Description (Persian)', type: 'textarea', section: 'fa', rows: 4, span: 2 },
+  ],
+};
+
 const studyProgramConfig: ResourceConfig = {
   resource: 'study-programs',
   title: 'Study Programs',

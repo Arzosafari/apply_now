@@ -336,6 +336,17 @@ class TestimonialViewSet(viewsets.ModelViewSet):
         return Response({'items': serializer.data})
 
 
+class VideoTestimonialViewSet(SlugOrPkViewSet, viewsets.ModelViewSet):
+    queryset = VideoTestimonial.objects.all()
+    serializer_class = VideoTestimonialSerializer
+    permission_classes = [AllowAny]
+
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        serializer = self.get_serializer(queryset, many=True)
+        return Response({'items': serializer.data})
+
+
 class ConsultationViewSet(viewsets.ModelViewSet):
     queryset = Consultation.objects.select_related('service', 'destination').all()
     serializer_class = ConsultationSerializer

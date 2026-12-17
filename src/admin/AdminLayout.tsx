@@ -18,6 +18,7 @@ import {
   Menu,
   MessageSquareText,
   Package,
+  PlayCircle,
   Scale,
   Settings,
   ShieldCheck,
@@ -39,7 +40,6 @@ const groups = [
     items: [
       { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard, exact: true },
       { to: '/admin/requests', label: 'Consultations', icon: MessageSquareText },
-      { to: '/admin/payments', label: 'Payments', icon: CreditCard },
       { to: '/admin/messages', label: 'Messages', icon: MessageSquareText },
     ],
   },
@@ -48,21 +48,17 @@ const groups = [
     items: [
       { to: '/admin/services', label: 'Services', icon: BriefcaseBusiness },
       { to: '/admin/destinations', label: 'Destinations', icon: Globe2 },
-      { to: '/admin/pricing', label: 'Packages', icon: Package },
       { to: '/admin/experts', label: 'Experts', icon: Users },
       { to: '/admin/study-programs', label: 'Study Programs', icon: GraduationCap },
-      { to: '/admin/articles', label: 'Articles', icon: BookOpenText },
-      { to: '/admin/categories', label: 'Categories', icon: Tags },
-      { to: '/admin/faqs', label: 'FAQs', icon: CircleHelp },
       { to: '/admin/testimonials', label: 'Testimonials', icon: Star },
+      { to: '/admin/video-testimonials', label: 'Video Testimonials', icon: PlayCircle },
     ],
   },
   {
-    label: 'Website',
+    label: 'Settings',
     items: [
       { to: '/admin/settings', label: 'Settings', icon: Settings },
-      { to: '/admin/legal', label: 'Legal pages', icon: Scale },
-      { to: '/admin/account', label: 'Account security', icon: ShieldCheck },
+      { to: '/admin/account', label: 'Account', icon: ShieldCheck },
     ],
   },
 ];
