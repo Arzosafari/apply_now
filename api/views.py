@@ -41,6 +41,15 @@ class SlugOrPkViewSet(viewsets.ModelViewSet):
             return obj
         return super().get_object()
 
+    def destroy(self, request, *args, **kwargs):
+        if 'pk' in self.kwargs:
+            queryset = self.filter_queryset(self.get_queryset())
+            obj = get_object_or_404(queryset, pk=self.kwargs['pk'])
+            self.check_object_permissions(self.request, obj)
+            self.perform_destroy(obj)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        return super().destroy(request, *args, **kwargs)
+
 
 @method_decorator(csrf_exempt, name='dispatch')
 class LoginView(APIView):
