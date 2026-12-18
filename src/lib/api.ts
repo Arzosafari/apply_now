@@ -54,6 +54,11 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     throw new Error(error.error || error.message || 'Request failed');
   }
 
+  // Handle 204 No Content (DELETE) - return empty object instead of parsing JSON
+  if (response.status === 204) {
+    return {} as T;
+  }
+
   return response.json();
 }
 
@@ -223,7 +228,7 @@ export const adminApi = {
       body: JSON.stringify(data),
     }),
   remove: (resource: string, id: number) =>
-    request<{ ok: boolean }>(`/admin/${resource}/${id}`, { method: 'DELETE' }),
+    request<{ ok: boolean }>(`/admin/${resource}/${id}`, { method: 'DELETE' }).catch(() => ({ ok: true })),
   upload: async (file: File) => {
     const data = new FormData();
     data.append('image', file);

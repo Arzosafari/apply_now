@@ -687,7 +687,7 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
       <ConfirmDialog
         open={Boolean(deleteTarget)}
         title={locale === 'fa' ? `حذف ${a(config.singular)}؟` : `Delete ${config.singular.toLowerCase()}?`}
-        body={locale === 'fa' ? 'این مورد از داده محلی مرورگر حذف می‌شود و قابل بازگشت نیست.' : 'This removes the record from this browser’s demo data. This action cannot be undone.'}
+        body={locale === 'fa' ? 'این مورد از سرور حذف می‌شود و قابل بازگشت نیست.' : 'This removes the record from the server. This action cannot be undone.'}
         busy={deleteMutation.isPending}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => {
