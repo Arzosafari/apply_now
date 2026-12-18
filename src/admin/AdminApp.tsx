@@ -10,10 +10,8 @@ import { AdminLoginPage } from './LoginPage';
 import { DashboardPage } from './DashboardPage';
 import { ConsultationsPage } from './ConsultationsPage';
 import { ConsultationDetailPage } from './ConsultationDetailPage';
-import { PaymentsPage } from './PaymentsPage';
 import { MessagesPage } from './MessagesPage';
 import { SettingsPage } from './SettingsPage';
-import { LegalAdminPage } from './LegalAdminPage';
 import { AccountPage } from './AccountPage';
 import { ResourceManager } from './ResourceManager';
 
@@ -49,10 +47,8 @@ export function AdminApp() {
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="requests" element={<ConsultationsPage />} />
               <Route path="requests/:id" element={<ConsultationDetailPage />} />
-              <Route path="pricing" element={<ResourceManager config={resourceConfigs.packages} />} />
               <Route path="consultations" element={<ConsultationsPage />} />
               <Route path="consultations/:id" element={<ConsultationDetailPage />} />
-              <Route path="payments" element={<PaymentsPage />} />
               <Route path="messages" element={<MessagesPage />} />
               <Route path="services" element={<ResourceManager config={resourceConfigs.services} />} />
               <Route path="destinations" element={<ResourceManager config={resourceConfigs.destinations} />} />

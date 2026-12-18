@@ -231,14 +231,13 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
     return seen;
   }, [config.fields]);
 
-  const visibilityField = config.resource === 'articles' ? 'status' : config.resource === 'packages' ? 'visible' :
-    config.fields.some((field) => field.name === 'published') ? 'published' : null;
+  const visibilityField = config.fields.some((field) => field.name === 'published') ? 'published' : null;
   const hasFeatured = config.fields.some((field) => field.name === 'featured');
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
     return (query.data?.items || []).filter((item) => {
       const matchesSearch = !needle || config.searchFields.some((key) => String(item[key] || '').toLowerCase().includes(needle));
-      const isPublished = visibilityField === 'status' ? item.status === 'published' : visibilityField ? Boolean(item[visibilityField]) : true;
+      const isPublished = visibilityField ? Boolean(item[visibilityField]) : true;
       const matchesVisibility = visibility === 'all' || (visibility === 'published' && isPublished) ||
         (visibility === 'hidden' && !isPublished) || (visibility === 'featured' && Boolean(item.featured));
       return matchesSearch && matchesVisibility;

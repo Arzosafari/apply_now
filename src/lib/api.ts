@@ -234,22 +234,15 @@ export const adminApi = {
 export type ResourceName =
   | 'services'
   | 'destinations'
-  | 'packages'
   | 'experts'
-  | 'articles'
-  | 'categories'
-  | 'faqs'
   | 'testimonials'
+  | 'video-testimonials'
   | 'study-programs';
 
 export type ResourceItem =
   | Service
   | Destination
-  | Package
   | Expert
-  | Article
-  | ArticleCategory
-  | Faq
   | Testimonial;
 
 export type PublicSettings = SiteSettings;
