@@ -535,10 +535,10 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [adminLocale, setAdminLocale] = useState<Locale>(() => {
-    try { return localStorage.getItem('faratech_lang') === 'fa' ? 'fa' : 'en'; } catch { return 'en'; }
+    try { return localStorage.getItem('faratech_lang') === 'en' ? 'en' : 'fa'; } catch { return 'fa'; }
   });
   const inAdmin = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
-  const locale: Locale = inAdmin ? adminLocale : location.pathname === '/fa' || location.pathname.startsWith('/fa/') ? 'fa' : 'en';
+  const locale: Locale = inAdmin ? adminLocale : location.pathname === '/en' || location.pathname.startsWith('/en/') ? 'en' : 'fa';
   const isRtl = locale === 'fa';
 
   useEffect(() => {
