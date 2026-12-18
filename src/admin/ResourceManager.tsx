@@ -340,7 +340,8 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
     onSuccess: () => {
       notify(locale === 'fa' ? `${a(config.singular)} ذخیره شد.` : `${config.singular} saved.`);
       setDrawerOpen(false);
-      void queryClient.invalidateQueries();
+      void queryClient.invalidateQueries({ queryKey: ['admin-resource', config.resource] });
+      void queryClient.refetchQueries({ queryKey: ['admin-resource', config.resource] });
     },
     onError: (error) => {
       if (error instanceof ApiError && error.details?.length) {
@@ -359,7 +360,8 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
     onSuccess: () => {
       notify(locale === 'fa' ? `${a(config.singular)} حذف شد.` : `${config.singular} deleted.`);
       setDeleteTarget(null);
-      void queryClient.invalidateQueries();
+      void queryClient.invalidateQueries({ queryKey: ['admin-resource', config.resource] });
+      void queryClient.refetchQueries({ queryKey: ['admin-resource', config.resource] });
     },
     onError: (error) => notify(errorMessage(error, locale), 'error'),
   });
