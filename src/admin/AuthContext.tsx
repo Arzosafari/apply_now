@@ -37,7 +37,8 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    void refresh();
+    // Skip refresh on mount - user must login explicitly
+    setLoading(false);
   }, []);
 
   const login = async (email: string, password: string) => {
