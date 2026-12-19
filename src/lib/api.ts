@@ -23,9 +23,14 @@ export { ApiError } from './apiError';
 const API_BASE_URL = 'http://localhost:4000/api';
 
 let csrfToken: string | null = null;
+let authToken: string | null = null;
 
 export function setCsrfToken(token: string | null) {
   csrfToken = token;
+}
+
+export function setAuthToken(token: string | null) {
+  authToken = token;
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -41,6 +46,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (csrfToken) {
     headers['X-CSRF-Token'] = csrfToken;
+  }
+
+  if (authToken) {
+    headers['Authorization'] = `Bearer ${authToken}`;
   }
 
   const response = await fetch(url, {
@@ -134,6 +143,7 @@ export const publicApi = {
 
 export interface AdminLoginResult {
   admin: Admin;
+  token: string;
   csrfToken: string;
   expiresAt: string;
 }

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { Admin } from '@shared/types';
-import { adminApi, setCsrfToken } from '@/lib/api';
+import { adminApi, setCsrfToken, setAuthToken } from '@/lib/api';
 
 interface AuthContextValue {
   admin: Admin | null;
@@ -21,6 +21,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       const result = await adminApi.session();
       if (!result.admin || !result.csrfToken) {
         setCsrfToken(null);
+        setAuthToken(null);
         setAdmin(null);
         return;
       }
@@ -28,6 +29,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       setAdmin(result.admin);
     } catch {
       setCsrfToken(null);
+      setAuthToken(null);
       setAdmin(null);
     } finally {
       setLoading(false);
@@ -41,6 +43,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
   const login = async (email: string, password: string) => {
     const result = await adminApi.login(email, password);
     setCsrfToken(result.csrfToken);
+    setAuthToken(result.token);
     setAdmin(result.admin);
   };
 
@@ -49,6 +52,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
       await adminApi.logout();
     } finally {
       setCsrfToken(null);
+      setAuthToken(null);
       setAdmin(null);
     }
   };
