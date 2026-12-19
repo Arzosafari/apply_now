@@ -49,6 +49,13 @@ Route::prefix('admin')->group(function () {
         Route::apiResource('messages', ContactMessageController::class)->except(['store']);
         Route::apiResource('contact-messages', ContactMessageController::class)->except(['store']); // Alias for frontend compatibility
         Route::get('/payments', [AuthController::class, 'payments']); // Placeholder
+        Route::get('/packages', [AuthController::class, 'packages']); // Placeholder
+        Route::get('/articles', [AuthController::class, 'articles']); // Placeholder
+        Route::get('/categories', [AuthController::class, 'categories']); // Placeholder
+        Route::get('/faqs', [AuthController::class, 'faqs']); // Placeholder
+        Route::get('/settings', [AuthController::class, 'settings']); // Placeholder
+        Route::put('/settings', [AuthController::class, 'updateSettings']); // Placeholder
+        Route::get('/legal', [AuthController::class, 'legal']); // Placeholder
         Route::post('/uploads', [AuthController::class, 'upload']);
     });
 });

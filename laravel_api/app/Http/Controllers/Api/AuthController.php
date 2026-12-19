@@ -188,4 +188,42 @@ class AuthController extends Controller
     {
         return response()->json(['items' => [], 'total' => 0]);
     }
+
+    public function packages()
+    {
+        return response()->json(['items' => [], 'total' => 0]);
+    }
+
+    public function articles()
+    {
+        return response()->json(['items' => [], 'total' => 0]);
+    }
+
+    public function categories()
+    {
+        return response()->json(['items' => [], 'total' => 0]);
+    }
+
+    public function faqs()
+    {
+        return response()->json(['items' => [], 'total' => 0]);
+    }
+
+    public function settings()
+    {
+        return response()->json([
+            'settings' => [],
+            'legal' => [],
+        ]);
+    }
+
+    public function updateSettings(Request $request)
+    {
+        return response()->json(['ok' => true]);
+    }
+
+    public function legal()
+    {
+        return response()->json(['items' => [], 'total' => 0]);
+    }
 }
