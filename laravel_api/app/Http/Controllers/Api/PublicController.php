@@ -18,6 +18,30 @@ class PublicController extends Controller
 {
     public function site()
     {
+        // Sample packages for homepage
+        $packages = [
+            [
+                'id' => 1,
+                'name_en' => 'Basic Package',
+                'name_fa' => 'پکیج پایه',
+                'description_en' => 'Essential guidance for your application.',
+                'description_fa' => 'راهنمایی اساسی برای درخواست شما.',
+                'price' => 500,
+                'currency' => 'USD',
+                'popular' => false,
+            ],
+            [
+                'id' => 2,
+                'name_en' => 'Premium Package',
+                'name_fa' => 'پکیج پریمیوم',
+                'description_en' => 'Complete support from start to finish.',
+                'description_fa' => 'پشتیبانی کامل از شروع تا پایان.',
+                'price' => 1000,
+                'currency' => 'USD',
+                'popular' => true,
+            ],
+        ];
+
         return response()->json([
             'contentVerified' => true,
             'features' => [
@@ -63,7 +87,7 @@ class PublicController extends Controller
             ],
             'services' => Service::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
             'destinations' => Destination::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
-            'packages' => [],
+            'packages' => $packages,
             'experts' => Expert::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
             'faqs' => [],
             'testimonials' => Testimonial::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
@@ -314,6 +338,43 @@ class PublicController extends Controller
                     'question_fa' => 'چه مدارکی نیاز دارم؟',
                     'answer_en' => 'You will need your passport, academic transcripts, and language test scores.',
                     'answer_fa' => 'شما به پاسپورت، ریز نمرات تحصیلی و نمرات آزمون زبان نیاز دارید.',
+                    'sort_order' => 2,
+                ],
+            ],
+            'total' => 2,
+        ]);
+    }
+
+    public function packages()
+    {
+        return response()->json([
+            'items' => [
+                [
+                    'id' => 1,
+                    'name_en' => 'Basic Package',
+                    'name_fa' => 'پکیج پایه',
+                    'description_en' => 'Essential guidance for your application.',
+                    'description_fa' => 'راهنمایی اساسی برای درخواست شما.',
+                    'price' => 500,
+                    'currency' => 'USD',
+                    'features_en' => ['Application review', 'Document checklist', 'Email support'],
+                    'features_fa' => ['بررسی درخواست', 'چک‌لیست مدارک', 'پشتیبانی ایمیل'],
+                    'popular' => false,
+                    'published' => true,
+                    'sort_order' => 1,
+                ],
+                [
+                    'id' => 2,
+                    'name_en' => 'Premium Package',
+                    'name_fa' => 'پکیج پریمیوم',
+                    'description_en' => 'Complete support from start to finish.',
+                    'description_fa' => 'پشتیبانی کامل از شروع تا پایان.',
+                    'price' => 1000,
+                    'currency' => 'USD',
+                    'features_en' => ['Application review', 'Document checklist', 'Email support', 'Interview preparation', 'Visa assistance'],
+                    'features_fa' => ['بررسی درخواست', 'چک‌لیست مدارک', 'پشتیبانی ایمیل', 'آمادگی مصاحبه', 'کمک ویزا'],
+                    'popular' => true,
+                    'published' => true,
                     'sort_order' => 2,
                 ],
             ],
