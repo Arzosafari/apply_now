@@ -123,14 +123,32 @@ class AuthController extends Controller
 
     public function stats()
     {
+        $consultations = \App\Models\Consultation::all();
+        $pending = $consultations->where('status', 'pending')->count();
+        $approved = $consultations->where('status', 'approved')->count();
+        $rejected = $consultations->where('status', 'rejected')->count();
+        $inProgress = $consultations->where('status', 'in_progress')->count();
+
         return response()->json([
-            'services' => \App\Models\Service::count(),
-            'destinations' => \App\Models\Destination::count(),
-            'experts' => \App\Models\Expert::count(),
-            'testimonials' => \App\Models\Testimonial::count(),
-            'study_programs' => \App\Models\StudyProgram::count(),
-            'consultations' => \App\Models\Consultation::count(),
-            'contact_messages' => \App\Models\ContactMessage::count(),
+            'consultations' => [
+                'total' => $consultations->count(),
+                'pending' => $pending,
+                'approved' => $approved,
+                'rejected' => $rejected,
+                'inProgress' => $inProgress,
+            ],
+            'content' => [
+                'articlesPublished' => 0, // Not implemented yet
+                'services' => \App\Models\Service::count(),
+                'destinations' => \App\Models\Destination::count(),
+                'experts' => \App\Models\Expert::count(),
+                'testimonials' => \App\Models\Testimonial::count(),
+                'studyPrograms' => \App\Models\StudyProgram::count(),
+            ],
+            'payments' => [
+                'successfulAmountMinor' => 0,
+                'currency' => 'USD',
+            ],
         ]);
     }
 
