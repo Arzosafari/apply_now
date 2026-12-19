@@ -25,6 +25,8 @@
     21 => 'Illuminate\\View\\ViewServiceProvider',
     22 => 'Carbon\\Laravel\\ServiceProvider',
     23 => 'Termwind\\Laravel\\TermwindServiceProvider',
+    24 => 'App\\Providers\\AppServiceProvider',
+    25 => 'App\\Providers\\RouteServiceProvider',
   ),
   'eager' => 
   array (
@@ -40,6 +42,8 @@
     9 => 'Illuminate\\View\\ViewServiceProvider',
     10 => 'Carbon\\Laravel\\ServiceProvider',
     11 => 'Termwind\\Laravel\\TermwindServiceProvider',
+    12 => 'App\\Providers\\AppServiceProvider',
+    13 => 'App\\Providers\\RouteServiceProvider',
   ),
   'deferred' => 
   array (

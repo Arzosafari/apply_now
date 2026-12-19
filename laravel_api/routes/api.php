@@ -26,12 +26,15 @@ Route::prefix('public')->group(function () {
     Route::post('/contact', [PublicController::class, 'createContactMessage']);
 });
 
-// Admin API
-Route::prefix('admin')->group(function () {
+// Auth
+Route::prefix('auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+});
 
+// Admin API
+Route::prefix('admin')->group(function () {
     Route::apiResource('services', ServiceController::class);
     Route::apiResource('destinations', DestinationController::class);
     Route::apiResource('experts', ExpertController::class);

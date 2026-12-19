@@ -10,13 +10,15 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        Admin::create([
-            'email' => 'admin@faratech.example',
-            'password' => Hash::make('admin123'),
-            'first_name' => 'Admin',
-            'last_name' => 'User',
-            'role' => 'owner',
-            'is_active' => true,
-        ]);
+        Admin::updateOrCreate(
+            ['email' => 'admin@applynow.com'],
+            [
+                'password' => Hash::make('password123'),
+                'first_name' => 'Admin',
+                'last_name' => 'User',
+                'role' => 'owner',
+                'is_active' => true,
+            ]
+        );
     }
 }
