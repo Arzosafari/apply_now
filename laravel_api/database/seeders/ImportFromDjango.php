@@ -22,22 +22,22 @@ class ImportFromDjango extends Seeder
         $this->command->info('Importing data from Django database...');
 
         try {
-            // Import admins
+            // Import admins (without password - AdminSeeder will set default password)
             $this->command->info('Importing admins...');
             $djangoAdmins = DB::connection('django')->table('admins')->get();
             foreach ($djangoAdmins as $admin) {
-                Admin::updateOrCreate(
-                    ['email' => $admin->email],
-                    [
-                        'password' => $admin->password, // Django hashes are different, may need reset
+                $existing = Admin::where('email', $admin->email)->first();
+                if (!$existing) {
+                    Admin::create([
+                        'email' => $admin->email,
+                        'password' => Hash::make('password123'), // Default password for Django imports
                         'first_name' => $admin->first_name ?? '',
                         'last_name' => $admin->last_name ?? '',
                         'role' => $admin->role ?? 'owner',
                         'is_active' => isset($admin->is_active) ? $admin->is_active : true,
                         'last_login_at' => $admin->last_login_at ?? null,
-                        'email_verified_at' => null, // Reset for Django imports
-                    ]
-                );
+                    ]);
+                }
             }
 
             // Import services

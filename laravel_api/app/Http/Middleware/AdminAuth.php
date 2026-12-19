@@ -3,8 +3,8 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use App\Models\AdminSession;
 use Illuminate\Http\Request;
+use App\Models\AdminSession;
 
 class AdminAuth
 {
@@ -13,25 +13,19 @@ class AdminAuth
         $token = $request->bearerToken();
 
         if (!$token) {
-            return response()->json(['error' => 'No token provided'], 401);
+            return response()->json(['error' => 'Unauthorized'], 401);
         }
 
-        $tokenHash = hash('sha256', $token);
-        $session = AdminSession::where('token_hash', $tokenHash)
+        $session = AdminSession::where('token_hash', hash('sha256', $token))
             ->where('expires_at', '>', now())
-            ->with('admin')
             ->first();
 
         if (!$session) {
             return response()->json(['error' => 'Invalid or expired token'], 401);
         }
 
-        if (!$session->admin->is_active) {
-            return response()->json(['error' => 'Account is inactive'], 403);
-        }
-
-        // Attach admin to request
-        $request->admin = $session->admin;
+        // Attach admin to request for use in controllers
+        $request->attributes->set('admin_id', $session->admin_id);
 
         return $next($request);
     }
