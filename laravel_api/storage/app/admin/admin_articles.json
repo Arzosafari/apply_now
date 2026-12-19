@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "title_en": "Study in Germany",
+        "title_fa": "تحصیل در آلمان",
+        "slug": "study-germany",
+        "published": true,
+        "sort_order": 1,
+        "status": "published",
+        "featured": false,
+        "category_id": 1,
+        "author": null,
+        "reading_minutes": 0,
+        "published_at": null,
+        "image": null,
+        "excerpt_en": null,
+        "excerpt_fa": null,
+        "content_en": null,
+        "content_fa": null,
+        "seo_title_en": null,
+        "seo_title_fa": null,
+        "seo_description_en": null,
+        "seo_description_fa": null,
+        "updated_at": "2026-12-19T09:56:48.165421Z"
+    },
+    {
+        "id": 2,
+        "title_en": "Canada Visa Guide",
+        "title_fa": "راهنمای ویزای کانادا",
+        "slug": "canada-visa-guide",
+        "published": true,
+        "sort_order": 2
+    }
+]

@@ -1,1 +1,31 @@
-[{"id":1,"name_en":"Education","name_fa":"\u0622\u0645\u0648\u0632\u0634","slug":"education","sort_order":1},{"id":2,"name_en":"Visa","name_fa":"\u0648\u06cc\u0632\u0627","slug":"visa","sort_order":2},{"id":3,"name_en":"Immigration","name_fa":"\u0645\u0647\u0627\u062c\u0631\u062a","slug":"immigration","sort_order":3},{"name_en":"Test Category","name_fa":"????????? ???","slug":"test-category","id":4,"created_at":"2026-12-19T09:56:14.323222Z","updated_at":"2026-12-19T09:56:14.323368Z"}]
+[
+    {
+        "id": 1,
+        "name_en": "Education",
+        "name_fa": "آموزش",
+        "slug": "education",
+        "sort_order": 1
+    },
+    {
+        "id": 2,
+        "name_en": "Visa",
+        "name_fa": "ویزا",
+        "slug": "visa",
+        "sort_order": 2
+    },
+    {
+        "id": 3,
+        "name_en": "Immigration",
+        "name_fa": "مهاجرت",
+        "slug": "immigration",
+        "sort_order": 3
+    },
+    {
+        "name_en": "Test Category",
+        "name_fa": "????????? ???",
+        "slug": "test-category",
+        "id": 4,
+        "created_at": "2026-12-19T09:57:27.307021Z",
+        "updated_at": "2026-12-19T09:57:27.307119Z"
+    }
+]

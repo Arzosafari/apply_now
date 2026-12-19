@@ -28,7 +28,7 @@ class PlaceholderController extends Controller
         // Initialize with sample data if file doesn't exist
         if (!file_exists($filePath)) {
             $items = $this->getSampleData($resource);
-            file_put_contents($filePath, json_encode($items));
+            file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         } else {
             $items = json_decode(file_get_contents($filePath), true) ?? [];
         }
@@ -54,7 +54,7 @@ class PlaceholderController extends Controller
 
         if (!file_exists($filePath)) {
             $items = $this->getSampleData($resource);
-            file_put_contents($filePath, json_encode($items));
+            file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         } else {
             $items = json_decode(file_get_contents($filePath), true) ?? [];
         }
@@ -65,7 +65,7 @@ class PlaceholderController extends Controller
         $newItem['updated_at'] = now()->toISOString();
 
         $items[] = $newItem;
-        file_put_contents($filePath, json_encode($items));
+        file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 
         return response()->json(['item' => $newItem], 201);
     }
@@ -84,7 +84,7 @@ class PlaceholderController extends Controller
 
         if (!file_exists($filePath)) {
             $items = $this->getSampleData($resource);
-            file_put_contents($filePath, json_encode($items));
+            file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         } else {
             $items = json_decode(file_get_contents($filePath), true) ?? [];
         }
@@ -111,7 +111,7 @@ class PlaceholderController extends Controller
 
         if (!file_exists($filePath)) {
             $items = $this->getSampleData($resource);
-            file_put_contents($filePath, json_encode($items));
+            file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         } else {
             $items = json_decode(file_get_contents($filePath), true) ?? [];
         }
@@ -124,7 +124,7 @@ class PlaceholderController extends Controller
 
         $items[$index] = array_merge($items[$index], $request->all());
         $items[$index]['updated_at'] = now()->toISOString();
-        file_put_contents($filePath, json_encode($items));
+        file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 
         return response()->json(['item' => $items[$index]]);
     }
@@ -143,13 +143,13 @@ class PlaceholderController extends Controller
 
         if (!file_exists($filePath)) {
             $items = $this->getSampleData($resource);
-            file_put_contents($filePath, json_encode($items));
+            file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         } else {
             $items = json_decode(file_get_contents($filePath), true) ?? [];
         }
 
         $items = collect($items)->reject(fn($item) => $item['id'] == $id)->values()->all();
-        file_put_contents($filePath, json_encode($items));
+        file_put_contents($filePath, json_encode($items, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
 
         return response()->json(['ok' => true]);
     }
