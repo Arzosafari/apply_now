@@ -47,6 +47,7 @@ class AuthController extends Controller
             'admin' => [
                 'id' => $admin->id,
                 'email' => $admin->email,
+                'name' => trim($admin->first_name . ' ' . $admin->last_name),
                 'first_name' => $admin->first_name,
                 'last_name' => $admin->last_name,
                 'role' => $admin->role,
@@ -90,6 +91,7 @@ class AuthController extends Controller
             'admin' => [
                 'id' => $admin->id,
                 'email' => $admin->email,
+                'name' => trim($admin->first_name . ' ' . $admin->last_name),
                 'first_name' => $admin->first_name,
                 'last_name' => $admin->last_name,
                 'role' => $admin->role,
