@@ -141,6 +141,24 @@ class AuthController extends Controller
             ];
         });
 
+        // Sample recent activity for demo
+        $recentActivity = [
+            [
+                'id' => 1,
+                'action' => 'created',
+                'entity_type' => 'consultation',
+                'admin_name' => 'Admin User',
+                'created_at' => now()->subMinutes(30)->toISOString(),
+            ],
+            [
+                'id' => 2,
+                'action' => 'updated',
+                'entity_type' => 'service',
+                'admin_name' => 'Admin User',
+                'created_at' => now()->subHours(2)->toISOString(),
+            ],
+        ];
+
         return response()->json([
             'consultations' => [
                 'total' => \App\Models\Consultation::count(),
@@ -150,6 +168,7 @@ class AuthController extends Controller
                 'inProgress' => \App\Models\Consultation::where('status', 'in_progress')->count(),
             ],
             'recentConsultations' => $recentConsultations,
+            'recentActivity' => $recentActivity,
             'content' => [
                 'articlesPublished' => 0, // Not implemented yet
                 'services' => \App\Models\Service::count(),
