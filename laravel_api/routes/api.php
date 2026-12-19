@@ -26,6 +26,9 @@ Route::prefix('public')->group(function () {
     Route::get('/video-testimonials', [PublicController::class, 'videoTestimonials']);
     Route::get('/study-programs', [PublicController::class, 'studyPrograms']);
     Route::get('/study-programs/{slug}', [PublicController::class, 'studyProgramDetail']);
+    Route::get('/articles', [PublicController::class, 'articles']); // Placeholder
+    Route::get('/articles/{slug}', [PublicController::class, 'articleDetail']); // Placeholder
+    Route::get('/faqs', [PublicController::class, 'faqs']); // Placeholder
     Route::post('/consultations', [PublicController::class, 'createConsultation']);
     Route::post('/contact', [PublicController::class, 'createContactMessage']);
 });

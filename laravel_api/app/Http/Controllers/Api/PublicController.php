@@ -246,4 +246,78 @@ class PublicController extends Controller
             'message' => 'Your message has been received.',
         ], 201);
     }
+
+    public function articles()
+    {
+        return response()->json([
+            'items' => [
+                [
+                    'id' => 1,
+                    'title_en' => 'Study in Germany',
+                    'title_fa' => 'تحصیل در آلمان',
+                    'slug' => 'study-germany',
+                    'excerpt_en' => 'Learn about studying in Germany with free tuition.',
+                    'excerpt_fa' => 'درباره تحصیل در آلمان با تحصیل رایگان اطلاعات کسب کنید.',
+                    'image' => '/images/germany.jpg',
+                    'published' => true,
+                    'created_at' => now()->toISOString(),
+                ],
+                [
+                    'id' => 2,
+                    'title_en' => 'Canada Visa Guide',
+                    'title_fa' => 'راهنمای ویزای کانادا',
+                    'slug' => 'canada-visa-guide',
+                    'excerpt_en' => 'Complete guide to Canadian student visa.',
+                    'excerpt_fa' => 'راهنمای کامل ویزای دانشجویی کانادا.',
+                    'image' => '/images/canada.jpg',
+                    'published' => true,
+                    'created_at' => now()->toISOString(),
+                ],
+            ],
+            'total' => 2,
+        ]);
+    }
+
+    public function articleDetail($slug)
+    {
+        return response()->json([
+            'article' => [
+                'id' => 1,
+                'title_en' => 'Study in Germany',
+                'title_fa' => 'تحصیل در آلمان',
+                'slug' => $slug,
+                'body_en' => 'Germany offers free tuition at public universities.',
+                'body_fa' => 'آلمان تحصیل رایگان در دانشگاه‌های دولتی ارائه می‌دهد.',
+                'image' => '/images/germany.jpg',
+                'published' => true,
+                'created_at' => now()->toISOString(),
+            ],
+            'related' => [],
+        ]);
+    }
+
+    public function faqs()
+    {
+        return response()->json([
+            'items' => [
+                [
+                    'id' => 1,
+                    'question_en' => 'How do I apply?',
+                    'question_fa' => 'چگونه درخواست دهم؟',
+                    'answer_en' => 'Fill out the application form and submit required documents.',
+                    'answer_fa' => 'فرم درخواست را پر کنید و مدارک مورد نیاز را ارسال کنید.',
+                    'sort_order' => 1,
+                ],
+                [
+                    'id' => 2,
+                    'question_en' => 'What documents do I need?',
+                    'question_fa' => 'چه مدارکی نیاز دارم؟',
+                    'answer_en' => 'You will need your passport, academic transcripts, and language test scores.',
+                    'answer_fa' => 'شما به پاسپورت، ریز نمرات تحصیلی و نمرات آزمون زبان نیاز دارید.',
+                    'sort_order' => 2,
+                ],
+            ],
+            'total' => 2,
+        ]);
+    }
 }
