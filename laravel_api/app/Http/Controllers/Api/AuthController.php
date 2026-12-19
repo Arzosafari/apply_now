@@ -44,8 +44,6 @@ class AuthController extends Controller
         $admin->update(['last_login_at' => now()]);
 
         return response()->json([
-            'token' => $token,
-            'csrf_token' => $csrfToken,
             'admin' => [
                 'id' => $admin->id,
                 'email' => $admin->email,
@@ -53,6 +51,8 @@ class AuthController extends Controller
                 'last_name' => $admin->last_name,
                 'role' => $admin->role,
             ],
+            'csrfToken' => $csrfToken,
+            'expiresAt' => now()->addHours(24)->toISOString(),
         ]);
     }
 
@@ -68,7 +68,53 @@ class AuthController extends Controller
 
     public function me(Request $request)
     {
-        // For now, simple implementation - in production use proper auth middleware
-        return response()->json(['admin' => null]);
+        $token = $request->bearerToken();
+        if (!$token) {
+            return response()->json(['admin' => null]);
+        }
+
+        $session = AdminSession::where('token_hash', hash('sha256', $token))
+            ->where('expires_at', '>', now())
+            ->first();
+
+        if (!$session) {
+            return response()->json(['admin' => null]);
+        }
+
+        $admin = \App\Models\Admin::find($session->admin_id);
+        if (!$admin) {
+            return response()->json(['admin' => null]);
+        }
+
+        return response()->json([
+            'admin' => [
+                'id' => $admin->id,
+                'email' => $admin->email,
+                'first_name' => $admin->first_name,
+                'last_name' => $admin->last_name,
+                'role' => $admin->role,
+            ],
+            'csrfToken' => $session->csrf_token,
+            'expiresAt' => $session->expires_at->toISOString(),
+        ]);
+    }
+
+    public function upload(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|max:5120', // 5MB max
+        ]);
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads'), $filename);
+
+            return response()->json([
+                'url' => '/uploads/' . $filename,
+            ]);
+        }
+
+        return response()->json(['error' => 'No file uploaded'], 400);
     }
 }

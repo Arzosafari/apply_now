@@ -10,7 +10,7 @@ class ExpertController extends Controller
 {
     public function index()
     {
-        return response()->json(Expert::orderBy('sort_order')->orderBy('id')->get());
+        return response()->json(['items' => Expert::orderBy('sort_order')->orderBy('id')->get()]);
     }
 
     public function store(Request $request)
@@ -25,19 +25,19 @@ class ExpertController extends Controller
         ]);
 
         $expert = Expert::create($validated);
-        return response()->json($expert, 201);
+        return response()->json(['item' => $expert], 201);
     }
 
     public function show($id)
     {
-        return response()->json(Expert::findOrFail($id));
+        return response()->json(['item' => Expert::findOrFail($id)]);
     }
 
     public function update(Request $request, $id)
     {
         $expert = Expert::findOrFail($id);
         $expert->update($request->all());
-        return response()->json($expert);
+        return response()->json(['item' => $expert]);
     }
 
     public function destroy($id)

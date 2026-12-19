@@ -31,6 +31,7 @@ Route::prefix('admin')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/session', [AuthController::class, 'me']); // Alias for me
 
     // Custom auth middleware for admin sessions
     Route::middleware('admin.auth')->group(function () {
@@ -42,5 +43,6 @@ Route::prefix('admin')->group(function () {
         Route::apiResource('study-programs', StudyProgramController::class);
         Route::apiResource('consultations', ConsultationController::class)->except(['store']);
         Route::apiResource('messages', ContactMessageController::class)->except(['store']);
+        Route::post('/uploads', [AuthController::class, 'upload']);
     });
 });

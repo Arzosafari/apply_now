@@ -10,7 +10,7 @@ class TestimonialController extends Controller
 {
     public function index()
     {
-        return response()->json(Testimonial::orderBy('sort_order')->orderBy('id')->get());
+        return response()->json(['items' => Testimonial::orderBy('sort_order')->orderBy('id')->get()]);
     }
 
     public function store(Request $request)
@@ -25,19 +25,19 @@ class TestimonialController extends Controller
         ]);
 
         $testimonial = Testimonial::create($validated);
-        return response()->json($testimonial, 201);
+        return response()->json(['item' => $testimonial], 201);
     }
 
     public function show($id)
     {
-        return response()->json(Testimonial::findOrFail($id));
+        return response()->json(['item' => Testimonial::findOrFail($id)]);
     }
 
     public function update(Request $request, $id)
     {
         $testimonial = Testimonial::findOrFail($id);
         $testimonial->update($request->all());
-        return response()->json($testimonial);
+        return response()->json(['item' => $testimonial]);
     }
 
     public function destroy($id)

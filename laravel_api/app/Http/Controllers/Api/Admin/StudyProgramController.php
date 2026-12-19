@@ -11,7 +11,7 @@ class StudyProgramController extends Controller
 {
     public function index()
     {
-        return response()->json(StudyProgram::orderBy('created_at', 'desc')->get());
+        return response()->json(['items' => StudyProgram::orderBy('created_at', 'desc')->get()]);
     }
 
     public function store(Request $request)
@@ -32,19 +32,19 @@ class StudyProgramController extends Controller
         }
 
         $program = StudyProgram::create($validated);
-        return response()->json($program, 201);
+        return response()->json(['item' => $program], 201);
     }
 
     public function show($id)
     {
-        return response()->json(StudyProgram::findOrFail($id));
+        return response()->json(['item' => StudyProgram::findOrFail($id)]);
     }
 
     public function update(Request $request, $id)
     {
         $program = StudyProgram::findOrFail($id);
         $program->update($request->all());
-        return response()->json($program);
+        return response()->json(['item' => $program]);
     }
 
     public function destroy($id)

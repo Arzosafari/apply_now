@@ -10,12 +10,12 @@ class ContactMessageController extends Controller
 {
     public function index()
     {
-        return response()->json(ContactMessage::orderBy('created_at', 'desc')->get());
+        return response()->json(['items' => ContactMessage::orderBy('created_at', 'desc')->get()]);
     }
 
     public function show($id)
     {
-        return response()->json(ContactMessage::findOrFail($id));
+        return response()->json(['item' => ContactMessage::findOrFail($id)]);
     }
 
     public function update(Request $request, $id)
@@ -25,7 +25,7 @@ class ContactMessageController extends Controller
             'status' => 'required|in:new,read,replied,archived',
         ]);
         $message->update($validated);
-        return response()->json($message);
+        return response()->json(['ok' => true]);
     }
 
     public function destroy($id)

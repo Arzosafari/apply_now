@@ -11,7 +11,7 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        return response()->json(Service::orderBy('sort_order')->orderBy('id')->get());
+        return response()->json(['items' => Service::orderBy('sort_order')->orderBy('id')->get()]);
     }
 
     public function store(Request $request)
@@ -33,13 +33,13 @@ class ServiceController extends Controller
         ]);
 
         $service = Service::create($validated);
-        return response()->json($service, 201);
+        return response()->json(['item' => $service], 201);
     }
 
     public function show($id)
     {
         $service = Service::findOrFail($id);
-        return response()->json($service);
+        return response()->json(['item' => $service]);
     }
 
     public function update(Request $request, $id)
@@ -63,7 +63,7 @@ class ServiceController extends Controller
         ]);
 
         $service->update($validated);
-        return response()->json($service);
+        return response()->json(['item' => $service]);
     }
 
     public function destroy($id)

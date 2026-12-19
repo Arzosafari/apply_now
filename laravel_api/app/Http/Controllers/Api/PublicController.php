@@ -37,7 +37,7 @@ class PublicController extends Controller
             ->orderBy('id')
             ->get();
 
-        return response()->json($services);
+        return response()->json(['items' => $services]);
     }
 
     public function destinations()
@@ -47,7 +47,7 @@ class PublicController extends Controller
             ->orderBy('id')
             ->get();
 
-        return response()->json($destinations);
+        return response()->json(['items' => $destinations]);
     }
 
     public function experts()
@@ -57,7 +57,7 @@ class PublicController extends Controller
             ->orderBy('id')
             ->get();
 
-        return response()->json($experts);
+        return response()->json(['items' => $experts]);
     }
 
     public function testimonials()
@@ -67,7 +67,7 @@ class PublicController extends Controller
             ->orderBy('id')
             ->get();
 
-        return response()->json($testimonials);
+        return response()->json(['items' => $testimonials]);
     }
 
     public function videoTestimonials()
@@ -77,7 +77,7 @@ class PublicController extends Controller
             ->orderBy('id')
             ->get();
 
-        return response()->json($testimonials);
+        return response()->json(['items' => $testimonials]);
     }
 
     public function studyPrograms(Request $request)
@@ -102,15 +102,19 @@ class PublicController extends Controller
             });
         }
 
+        if ($request->has('limit')) {
+            $query->limit($request->limit);
+        }
+
         $programs = $query->orderBy('created_at', 'desc')->get();
 
-        return response()->json($programs);
+        return response()->json(['items' => $programs]);
     }
 
     public function studyProgramDetail($slug)
     {
         $program = StudyProgram::where('slug', $slug)->firstOrFail();
-        return response()->json($program);
+        return response()->json(['item' => $program]);
     }
 
     public function createConsultation(Request $request)
