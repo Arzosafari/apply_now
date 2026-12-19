@@ -30,6 +30,7 @@ class StudyProgram extends Model
         'languages' => 'array',
         'language_level_german' => 'array',
         'language_level_english' => 'array',
+        'financial_support' => 'array',
         'support_international_students' => 'array',
         'course_type' => 'integer',
         'is_elearning' => 'boolean',

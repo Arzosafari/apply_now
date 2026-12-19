@@ -30,6 +30,16 @@ class Service extends Model
         'featured' => 'boolean',
         'published' => 'boolean',
         'sort_order' => 'integer',
+        'eligibility_en' => 'array',
+        'eligibility_fa' => 'array',
+        'documents_en' => 'array',
+        'documents_fa' => 'array',
+        'process_en' => 'array',
+        'process_fa' => 'array',
+        'benefits_en' => 'array',
+        'benefits_fa' => 'array',
+        'faqs_en' => 'array',
+        'faqs_fa' => 'array',
     ];
 
     public function consultations()

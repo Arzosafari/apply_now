@@ -24,5 +24,7 @@ class Expert extends Model
         'is_demo' => 'boolean',
         'published' => 'boolean',
         'sort_order' => 'integer',
+        'languages_en' => 'array',
+        'languages_fa' => 'array',
     ];
 }
