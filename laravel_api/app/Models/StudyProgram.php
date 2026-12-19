@@ -39,4 +39,41 @@ class StudyProgram extends Model
         'published' => 'boolean',
         'featured' => 'boolean',
     ];
+
+    protected $appends = ['country_display', 'course_type_display'];
+
+    public function getCountryDisplayAttribute()
+    {
+        $countries = [
+            'germany' => 'Germany',
+            'canada' => 'Canada',
+            'australia' => 'Australia',
+            'uk' => 'United Kingdom',
+            'usa' => 'United States',
+            'netherlands' => 'Netherlands',
+            'france' => 'France',
+            'sweden' => 'Sweden',
+            'norway' => 'Norway',
+            'finland' => 'Finland',
+            'denmark' => 'Denmark',
+            'switzerland' => 'Switzerland',
+            'ireland' => 'Ireland',
+            'new_zealand' => 'New Zealand',
+            'singapore' => 'Singapore',
+            'italy' => 'Italy',
+        ];
+        return $countries[$this->country] ?? ucfirst($this->country);
+    }
+
+    public function getCourseTypeDisplayAttribute()
+    {
+        $types = [
+            1 => 'Bachelor',
+            2 => 'Master',
+            3 => 'PhD',
+            4 => 'Certificate',
+            5 => 'Diploma',
+        ];
+        return $types[$this->course_type] ?? 'Other';
+    }
 }
