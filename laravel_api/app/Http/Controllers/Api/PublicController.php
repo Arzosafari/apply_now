@@ -36,6 +36,19 @@ class PublicController extends Controller
                     'logoUrl' => '/logo.png',
                 ],
             ],
+            'services' => Service::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'destinations' => Destination::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'packages' => [],
+            'experts' => Expert::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'faqs' => [],
+            'testimonials' => Testimonial::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'categories' => [],
+            'articles' => [],
+            'payment' => [
+                'enabled' => false,
+                'provider' => 'stripe',
+                'currency' => 'USD',
+            ],
         ]);
     }
 
