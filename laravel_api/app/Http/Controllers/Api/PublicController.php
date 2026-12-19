@@ -31,6 +31,10 @@ class PublicController extends Controller
                 'general' => [
                     'defaultLanguage' => 'fa',
                 ],
+                'brand' => [
+                    'name' => 'ApplyNow',
+                    'logoUrl' => '/logo.png',
+                ],
             ],
         ]);
     }
