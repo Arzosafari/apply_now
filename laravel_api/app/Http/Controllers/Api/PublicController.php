@@ -403,12 +403,12 @@ class PublicController extends Controller
 
     public function articleDetail($slug)
     {
-        return response()->json([
-            'article' => [
+        $articles = [
+            [
                 'id' => 1,
                 'title_en' => 'Study in Germany',
                 'title_fa' => 'تحصیل در آلمان',
-                'slug' => $slug,
+                'slug' => 'study-germany',
                 'excerpt_en' => 'Learn about studying in Germany',
                 'excerpt_fa' => 'در مورد تحصیل در آلمان بدانید',
                 'content_en' => 'Full article content about studying in Germany...',
@@ -430,6 +430,42 @@ class PublicController extends Controller
                 'seo_description_fa' => 'راهنمای تحصیل در آلمان',
                 'created_at' => now()->toISOString(),
             ],
+            [
+                'id' => 2,
+                'title_en' => 'Canada Visa Guide',
+                'title_fa' => 'راهنمای ویزای کانادا',
+                'slug' => 'canada-visa-guide',
+                'excerpt_en' => 'Complete guide to Canadian visa application',
+                'excerpt_fa' => 'راهنمای کامل درخواست ویزای کانادا',
+                'content_en' => 'Full content about Canada visa application...',
+                'content_fa' => 'محتوای کامل در مورد درخواست ویزای کانادا...',
+                'image' => '/images/canada.jpg',
+                'published' => true,
+                'status' => 'published',
+                'featured' => false,
+                'category_id' => 2,
+                'category_name_en' => 'Visa',
+                'category_name_fa' => 'ویزا',
+                'category_slug' => 'visa',
+                'author' => null,
+                'reading_minutes' => 8,
+                'published_at' => null,
+                'seo_title_en' => 'Canada Visa Guide',
+                'seo_title_fa' => 'راهنمای ویزای کانادا',
+                'seo_description_en' => 'How to apply for Canadian visa',
+                'seo_description_fa' => 'چگونه برای ویزای کانادا درخواست دهید',
+                'created_at' => now()->toISOString(),
+            ],
+        ];
+
+        $article = collect($articles)->firstWhere('slug', $slug);
+
+        if (!$article) {
+            return response()->json(['error' => 'Not found'], 404);
+        }
+
+        return response()->json([
+            'article' => $article,
             'related' => [],
         ]);
     }
