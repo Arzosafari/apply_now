@@ -11,9 +11,9 @@ return new class extends Migration
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('country')->default('');
-            $table->string('service_en')->default('');
-            $table->string('service_fa')->default('');
+            $table->string('country', 255)->default('');
+            $table->string('service_en', 255)->default('');
+            $table->string('service_fa', 255)->default('');
             $table->text('quote_en');
             $table->text('quote_fa');
             $table->text('photo')->nullable();

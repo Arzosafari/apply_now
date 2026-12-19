@@ -47,13 +47,13 @@ class ImportFromDjango extends Seeder
                 Service::updateOrCreate(
                     ['id' => $service->id],
                     [
-                        'slug' => $service->slug ?? '',
+                        'slug' => $service->slug ?? 'service-' . $service->id,
                         'category_en' => $service->category_en ?? 'Immigration',
                         'category_fa' => $service->category_fa ?? 'مهاجرت',
                         'icon' => $service->icon ?? 'globe',
-                        'image' => $service->image ?? '',
-                        'title_en' => $service->title_en ?? '',
-                        'title_fa' => $service->title_fa ?? '',
+                        'image' => $service->image ?? null,
+                        'title_en' => $service->title_en ?? 'Service',
+                        'title_fa' => $service->title_fa ?? 'خدمت',
                         'short_en' => $service->short_en ?? '',
                         'short_fa' => $service->short_fa ?? '',
                         'description_en' => $service->description_en ?? '',
@@ -74,8 +74,8 @@ class ImportFromDjango extends Seeder
                         'seo_title_fa' => $service->seo_title_fa ?? null,
                         'seo_description_en' => $service->seo_description_en ?? null,
                         'seo_description_fa' => $service->seo_description_fa ?? null,
-                        'featured' => isset($service->featured) ? $service->featured : false,
-                        'published' => isset($service->published) ? $service->published : true,
+                        'featured' => isset($service->featured) ? (bool)$service->featured : false,
+                        'published' => isset($service->published) ? (bool)$service->published : true,
                         'sort_order' => $service->sort_order ?? 0,
                     ]
                 );
@@ -88,12 +88,12 @@ class ImportFromDjango extends Seeder
                 Destination::updateOrCreate(
                     ['id' => $dest->id],
                     [
-                        'slug' => $dest->slug ?? '',
+                        'slug' => $dest->slug ?? 'destination-' . $dest->id,
                         'country_code' => $dest->country_code ?? '',
-                        'flag' => $dest->flag ?? '',
-                        'image' => $dest->image ?? '',
-                        'name_en' => $dest->name_en ?? '',
-                        'name_fa' => $dest->name_fa ?? '',
+                        'flag' => $dest->flag ?? null,
+                        'image' => $dest->image ?? null,
+                        'name_en' => $dest->name_en ?? 'Destination',
+                        'name_fa' => $dest->name_fa ?? 'مقصد',
                         'tagline_en' => $dest->tagline_en ?? '',
                         'tagline_fa' => $dest->tagline_fa ?? '',
                         'overview_en' => $dest->overview_en ?? '',
@@ -124,8 +124,8 @@ class ImportFromDjango extends Seeder
                         'seo_title_fa' => $dest->seo_title_fa ?? null,
                         'seo_description_en' => $dest->seo_description_en ?? null,
                         'seo_description_fa' => $dest->seo_description_fa ?? null,
-                        'featured' => isset($dest->featured) ? $dest->featured : false,
-                        'published' => isset($dest->published) ? $dest->published : true,
+                        'featured' => isset($dest->featured) ? (bool)$dest->featured : false,
+                        'published' => isset($dest->published) ? (bool)$dest->published : true,
                         'sort_order' => $dest->sort_order ?? 0,
                     ]
                 );
@@ -138,12 +138,22 @@ class ImportFromDjango extends Seeder
                 Expert::updateOrCreate(
                     ['id' => $expert->id],
                     [
+                        'slug' => $expert->slug ?? 'expert-' . $expert->id,
                         'name' => $expert->name,
-                        'title' => $expert->title ?? '',
-                        'bio' => $expert->bio ?? '',
-                        'image' => $expert->image ?? '',
-                        'featured' => isset($expert->featured) ? $expert->featured : false,
-                        'published' => isset($expert->published) ? $expert->published : true,
+                        'role_en' => $expert->role_en ?? '',
+                        'role_fa' => $expert->role_fa ?? '',
+                        'expertise_en' => $expert->expertise_en ?? '',
+                        'expertise_fa' => $expert->expertise_fa ?? '',
+                        'bio_en' => $expert->bio_en ?? '',
+                        'bio_fa' => $expert->bio_fa ?? '',
+                        'languages_en' => $expert->languages_en ?? '[]',
+                        'languages_fa' => $expert->languages_fa ?? '[]',
+                        'photo' => $expert->photo ?? null,
+                        'linkedin_url' => $expert->linkedin_url ?? null,
+                        'years_experience' => $expert->years_experience ?? null,
+                        'is_demo' => isset($expert->is_demo) ? (bool)$expert->is_demo : false,
+                        'published' => isset($expert->published) ? (bool)$expert->published : true,
+                        'sort_order' => $expert->sort_order ?? 0,
                     ]
                 );
             }
@@ -156,12 +166,16 @@ class ImportFromDjango extends Seeder
                     ['id' => $testimonial->id],
                     [
                         'name' => $testimonial->name,
-                        'content' => $testimonial->content ?? '',
-                        'role' => $testimonial->role ?? '',
-                        'image' => $testimonial->image ?? '',
-                        'rating' => isset($testimonial->rating) ? $testimonial->rating : 5,
-                        'featured' => isset($testimonial->featured) ? $testimonial->featured : false,
-                        'published' => isset($testimonial->published) ? $testimonial->published : true,
+                        'country' => $testimonial->country ?? '',
+                        'service_en' => $testimonial->service_en ?? '',
+                        'service_fa' => $testimonial->service_fa ?? '',
+                        'quote_en' => $testimonial->quote_en ?? '',
+                        'quote_fa' => $testimonial->quote_fa ?? '',
+                        'photo' => $testimonial->photo ?? null,
+                        'rating' => $testimonial->rating ?? 5,
+                        'is_demo' => isset($testimonial->is_demo) ? (bool)$testimonial->is_demo : true,
+                        'published' => isset($testimonial->published) ? (bool)$testimonial->published : true,
+                        'sort_order' => $testimonial->sort_order ?? 0,
                     ]
                 );
             }
@@ -189,13 +203,19 @@ class ImportFromDjango extends Seeder
                 Consultation::updateOrCreate(
                     ['id' => $consultation->id],
                     [
-                        'name' => $consultation->name,
+                        'reference' => $consultation->reference ?? 'REF-' . $consultation->id,
+                        'full_name' => $consultation->full_name,
                         'email' => $consultation->email,
-                        'phone' => $consultation->phone ?? '',
-                        'service' => $consultation->service ?? '',
-                        'destination' => $consultation->destination ?? '',
+                        'phone' => $consultation->phone,
+                        'contact_method' => $consultation->contact_method ?? 'email',
+                        'service_id' => $consultation->service_id ?? null,
+                        'destination_id' => $consultation->destination_id ?? null,
+                        'education_level' => $consultation->education_level ?? null,
                         'message' => $consultation->message ?? '',
+                        'preferred_date' => $consultation->preferred_date ?? null,
+                        'privacy_consent' => isset($consultation->privacy_consent) ? (bool)$consultation->privacy_consent : false,
                         'status' => $consultation->status ?? 'pending',
+                        'source' => $consultation->source ?? 'website',
                     ]
                 );
             }
@@ -209,9 +229,10 @@ class ImportFromDjango extends Seeder
                     [
                         'name' => $message->name,
                         'email' => $message->email,
-                        'subject' => $message->subject ?? '',
-                        'message' => $message->message ?? '',
-                        'read' => isset($message->read) ? $message->read : false,
+                        'phone' => $message->phone ?? null,
+                        'subject' => $message->subject,
+                        'message' => $message->message,
+                        'status' => $message->status ?? 'new',
                     ]
                 );
             }
@@ -240,7 +261,7 @@ class ImportFromDjango extends Seeder
                         'beginning' => $program->beginning ?? '',
                         'application_deadline' => $program->application_deadline ?? '',
                         'cost_string' => $program->cost_string ?? '',
-                        'course_type' => $program->course_type ?? '',
+                        'course_type' => !empty($program->course_type) ? $program->course_type : null,
                         'is_elearning' => isset($program->is_elearning) ? $program->is_elearning : false,
                         'is_complete_online_possible' => isset($program->is_complete_online_possible) ? $program->is_complete_online_possible : false,
                         'financial_support' => $program->financial_support ?? '',

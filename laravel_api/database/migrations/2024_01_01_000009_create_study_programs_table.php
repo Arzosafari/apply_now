@@ -10,36 +10,32 @@ return new class extends Migration
     {
         Schema::create('study_programs', function (Blueprint $table) {
             $table->id();
-            $table->string('external_id', 100)->nullable()->unique();
-            $table->string('slug', 255)->nullable()->unique();
-            $table->enum('country', [
-                'germany', 'canada', 'australia', 'uk', 'usa', 'netherlands',
-                'france', 'sweden', 'norway', 'finland', 'denmark', 'switzerland',
-                'ireland', 'new_zealand', 'singapore', 'japan', 'south_korea', 'italy', 'other'
-            ])->default('germany');
-            $table->enum('data_source', ['DAAD', 'manual', 'canada_official', 'konfo', 'doctum', 'qs_rankings', 'other'])->default('manual');
-            $table->string('course_name', 500);
-            $table->string('course_name_short', 500)->nullable();
-            $table->string('academy', 500)->nullable();
-            $table->string('city', 255)->nullable();
-            $table->json('languages')->nullable();
-            $table->json('language_level_german')->nullable();
-            $table->json('language_level_english')->nullable();
-            $table->string('subject', 500)->nullable();
+            $table->string('external_id')->nullable();
+            $table->string('slug')->nullable();
+            $table->enum('country', ['germany', 'canada', 'australia', 'uk', 'usa', 'netherlands', 'france', 'sweden', 'norway', 'finland', 'denmark', 'switzerland', 'ireland', 'new_zealand', 'singapore', 'japan', 'south_korea', 'other'])->nullable();
+            $table->string('data_source')->nullable();
+            $table->string('course_name')->nullable();
+            $table->string('course_name_short')->nullable();
+            $table->string('academy')->nullable();
+            $table->string('city')->nullable();
+            $table->text('languages')->nullable();
+            $table->string('language_level_german')->nullable();
+            $table->string('language_level_english')->nullable();
+            $table->string('subject')->nullable();
             $table->text('tuition_fees')->nullable();
-            $table->string('programme_duration', 255)->nullable();
-            $table->string('beginning', 255)->nullable();
+            $table->string('programme_duration')->nullable();
+            $table->string('beginning')->nullable();
             $table->text('application_deadline')->nullable();
-            $table->text('cost_string')->nullable();
-            $table->enum('course_type', [1, 2, 3, 4, 5, 6, 7, 8, 56])->nullable();
+            $table->string('cost_string')->nullable();
+            $table->tinyInteger('course_type')->unsigned()->nullable();
             $table->boolean('is_elearning')->default(false);
             $table->boolean('is_complete_online_possible')->default(false);
             $table->text('financial_support')->nullable();
-            $table->boolean('structured_research')->nullable();
-            $table->json('support_international_students')->nullable();
+            $table->text('structured_research')->nullable();
+            $table->text('support_international_students')->nullable();
             $table->text('link')->nullable();
             $table->text('image')->nullable();
-            $table->string('request_language', 10)->default('en');
+            $table->string('request_language')->nullable();
             $table->text('description')->nullable();
             $table->text('admission_requirements')->nullable();
             $table->text('language_requirements')->nullable();
@@ -52,11 +48,8 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('country');
-            $table->index('course_type');
-            $table->index('city');
-            $table->index('subject');
-            $table->index('created_at');
-            $table->index(['published', 'featured']);
+            $table->index('data_source');
+            $table->index('published');
         });
     }
 

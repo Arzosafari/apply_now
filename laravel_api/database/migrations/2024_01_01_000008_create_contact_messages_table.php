@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email');
-            $table->string('phone')->nullable();
+            $table->string('phone', 50)->nullable();
             $table->string('subject');
             $table->text('message');
             $table->enum('status', ['new', 'read', 'replied', 'archived'])->default('new');
