@@ -52,6 +52,7 @@ class AuthController extends Controller
                 'last_name' => $admin->last_name,
                 'role' => $admin->role,
             ],
+            'token' => $token,
             'csrfToken' => $csrfToken,
             'expiresAt' => now()->addHours(24)->toISOString(),
         ]);
@@ -118,5 +119,23 @@ class AuthController extends Controller
         }
 
         return response()->json(['error' => 'No file uploaded'], 400);
+    }
+
+    public function stats()
+    {
+        return response()->json([
+            'services' => \App\Models\Service::count(),
+            'destinations' => \App\Models\Destination::count(),
+            'experts' => \App\Models\Expert::count(),
+            'testimonials' => \App\Models\Testimonial::count(),
+            'study_programs' => \App\Models\StudyProgram::count(),
+            'consultations' => \App\Models\Consultation::count(),
+            'contact_messages' => \App\Models\ContactMessage::count(),
+        ]);
+    }
+
+    public function payments()
+    {
+        return response()->json(['items' => [], 'total' => 0]);
     }
 }

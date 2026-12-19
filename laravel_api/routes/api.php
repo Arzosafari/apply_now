@@ -38,6 +38,7 @@ Route::prefix('admin')->group(function () {
 
     // Custom auth middleware for admin sessions
     Route::middleware('admin.auth')->group(function () {
+        Route::get('/stats', [AuthController::class, 'stats']);
         Route::apiResource('services', ServiceController::class);
         Route::apiResource('destinations', DestinationController::class);
         Route::apiResource('experts', ExpertController::class);
@@ -46,6 +47,8 @@ Route::prefix('admin')->group(function () {
         Route::apiResource('study-programs', StudyProgramController::class);
         Route::apiResource('consultations', ConsultationController::class)->except(['store']);
         Route::apiResource('messages', ContactMessageController::class)->except(['store']);
+        Route::apiResource('contact-messages', ContactMessageController::class)->except(['store']); // Alias for frontend compatibility
+        Route::get('/payments', [AuthController::class, 'payments']); // Placeholder
         Route::post('/uploads', [AuthController::class, 'upload']);
     });
 });
