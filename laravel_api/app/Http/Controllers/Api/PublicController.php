@@ -27,6 +27,11 @@ class PublicController extends Controller
                 'consultations' => true,
                 'contact' => true,
             ],
+            'settings' => [
+                'general' => [
+                    'defaultLanguage' => 'fa',
+                ],
+            ],
         ]);
     }
 
