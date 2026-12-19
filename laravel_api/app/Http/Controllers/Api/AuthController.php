@@ -123,20 +123,33 @@ class AuthController extends Controller
 
     public function stats()
     {
-        $consultations = \App\Models\Consultation::all();
+        $consultations = \App\Models\Consultation::orderBy('created_at', 'desc')->take(5)->get();
         $pending = $consultations->where('status', 'pending')->count();
         $approved = $consultations->where('status', 'approved')->count();
         $rejected = $consultations->where('status', 'rejected')->count();
         $inProgress = $consultations->where('status', 'in_progress')->count();
 
+        $recentConsultations = $consultations->map(function ($c) {
+            return [
+                'id' => $c->id,
+                'reference' => $c->reference,
+                'full_name' => $c->full_name,
+                'email' => $c->email,
+                'status' => $c->status,
+                'created_at' => $c->created_at->toISOString(),
+                'service' => $c->service_id ? \App\Models\Service::find($c->service_id) : null,
+            ];
+        });
+
         return response()->json([
             'consultations' => [
-                'total' => $consultations->count(),
-                'pending' => $pending,
-                'approved' => $approved,
-                'rejected' => $rejected,
-                'inProgress' => $inProgress,
+                'total' => \App\Models\Consultation::count(),
+                'pending' => \App\Models\Consultation::where('status', 'pending')->count(),
+                'approved' => \App\Models\Consultation::where('status', 'approved')->count(),
+                'rejected' => \App\Models\Consultation::where('status', 'rejected')->count(),
+                'inProgress' => \App\Models\Consultation::where('status', 'in_progress')->count(),
             ],
+            'recentConsultations' => $recentConsultations,
             'content' => [
                 'articlesPublished' => 0, // Not implemented yet
                 'services' => \App\Models\Service::count(),
