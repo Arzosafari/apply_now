@@ -58,7 +58,7 @@ class PublicController extends Controller
                 ],
                 'footer' => [
                     'statement_en' => 'Empowering students to achieve their dreams of international education.',
-                    'statement_fa' 'مخصوص دانشجویان برای دستیابی به رویاهای تحصیل در خارج از کشور.',
+                    'statement_fa' => 'مخصوص دانشجویان برای دستیابی به رویاهای تحصیل در خارج از کشور.',
                 ],
             ],
             'services' => Service::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
