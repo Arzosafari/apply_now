@@ -16,8 +16,11 @@ use App\Http\Controllers\Api\AuthController;
 Route::prefix('public')->group(function () {
     Route::get('/site', [PublicController::class, 'site']);
     Route::get('/services', [PublicController::class, 'services']);
+    Route::get('/services/{slug}', [PublicController::class, 'serviceDetail']);
     Route::get('/destinations', [PublicController::class, 'destinations']);
+    Route::get('/destinations/{slug}', [PublicController::class, 'destinationDetail']);
     Route::get('/experts', [PublicController::class, 'experts']);
+    Route::get('/experts/{slug}', [PublicController::class, 'expertDetail']);
     Route::get('/testimonials', [PublicController::class, 'testimonials']);
     Route::get('/video-testimonials', [PublicController::class, 'videoTestimonials']);
     Route::get('/study-programs', [PublicController::class, 'studyPrograms']);

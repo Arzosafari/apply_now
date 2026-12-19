@@ -87,6 +87,12 @@ class PublicController extends Controller
         return response()->json(['items' => $services]);
     }
 
+    public function serviceDetail($slug)
+    {
+        $service = Service::where('slug', $slug)->firstOrFail();
+        return response()->json(['item' => $service]);
+    }
+
     public function destinations()
     {
         $destinations = Destination::where('published', true)
@@ -97,6 +103,12 @@ class PublicController extends Controller
         return response()->json(['items' => $destinations]);
     }
 
+    public function destinationDetail($slug)
+    {
+        $destination = Destination::where('slug', $slug)->firstOrFail();
+        return response()->json(['item' => $destination]);
+    }
+
     public function experts()
     {
         $experts = Expert::where('published', true)
@@ -105,6 +117,12 @@ class PublicController extends Controller
             ->get();
 
         return response()->json(['items' => $experts]);
+    }
+
+    public function expertDetail($slug)
+    {
+        $expert = Expert::where('slug', $slug)->firstOrFail();
+        return response()->json(['item' => $expert]);
     }
 
     public function testimonials()
