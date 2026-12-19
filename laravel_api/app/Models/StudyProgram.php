@@ -66,14 +66,19 @@ class StudyProgram extends Model
 
     public function getCourseTypeDisplayAttribute()
     {
+        if ($this->course_type === null) {
+            return 'Other';
+        }
         $types = [
             1 => 'Bachelor',
             2 => 'Master',
             3 => 'PhD',
             4 => 'Certificate',
             5 => 'Diploma',
+            7 => 'Postgraduate',
+            56 => 'Research',
         ];
-        return $types[$this->course_type] ?? 'Other';
+        return $types[$this->course_type] ?? 'Course Type ' . $this->course_type;
     }
 
     public function getLanguagesAttribute($value)
