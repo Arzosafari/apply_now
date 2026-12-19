@@ -27,7 +27,6 @@ class StudyProgram extends Model
     ];
 
     protected $casts = [
-        'languages' => 'array',
         'language_level_german' => 'array',
         'language_level_english' => 'array',
         'financial_support' => 'array',
@@ -40,7 +39,7 @@ class StudyProgram extends Model
         'featured' => 'boolean',
     ];
 
-    protected $appends = ['country_display', 'course_type_display'];
+    protected $appends = ['country_display', 'course_type_display', 'languages'];
 
     public function getCountryDisplayAttribute()
     {
@@ -75,5 +74,17 @@ class StudyProgram extends Model
             5 => 'Diploma',
         ];
         return $types[$this->course_type] ?? 'Other';
+    }
+
+    public function getLanguagesAttribute($value)
+    {
+        if (is_array($value)) {
+            return $value;
+        }
+        if (is_string($value)) {
+            $decoded = json_decode($value, true);
+            return is_array($decoded) ? $decoded : [];
+        }
+        return [];
     }
 }
