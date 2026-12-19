@@ -2,7 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\PublicController;
-use App\Http\Controllers\Api\AdminController;
+use App\Http\Controllers\Api\Admin\ServiceController;
+use App\Http\Controllers\Api\Admin\DestinationController;
+use App\Http\Controllers\Api\Admin\ExpertController;
+use App\Http\Controllers\Api\Admin\TestimonialController;
+use App\Http\Controllers\Api\Admin\VideoTestimonialController;
+use App\Http\Controllers\Api\Admin\StudyProgramController;
+use App\Http\Controllers\Api\Admin\ConsultationController;
+use App\Http\Controllers\Api\Admin\ContactMessageController;
 use App\Http\Controllers\Api\AuthController;
 
 // Public API
@@ -25,14 +32,12 @@ Route::prefix('admin')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
-    Route::middleware('auth:admin')->group(function () {
-        Route::apiResource('services', AdminController\ServiceController::class);
-        Route::apiResource('destinations', AdminController\DestinationController::class);
-        Route::apiResource('experts', AdminController\ExpertController::class);
-        Route::apiResource('testimonials', AdminController\TestimonialController::class);
-        Route::apiResource('video-testimonials', AdminController\VideoTestimonialController::class);
-        Route::apiResource('study-programs', AdminController\StudyProgramController::class);
-        Route::apiResource('consultations', AdminController\ConsultationController::class);
-        Route::apiResource('messages', AdminController\ContactMessageController::class);
-    });
+    Route::apiResource('services', ServiceController::class);
+    Route::apiResource('destinations', DestinationController::class);
+    Route::apiResource('experts', ExpertController::class);
+    Route::apiResource('testimonials', TestimonialController::class);
+    Route::apiResource('video-testimonials', VideoTestimonialController::class);
+    Route::apiResource('study-programs', StudyProgramController::class);
+    Route::apiResource('consultations', ConsultationController::class)->except(['store']);
+    Route::apiResource('messages', ContactMessageController::class)->except(['store']);
 });

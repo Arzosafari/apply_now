@@ -12,7 +12,7 @@ use App\Models\StudyProgram;
 use App\Models\Consultation;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 class PublicController extends Controller
 {
@@ -20,7 +20,13 @@ class PublicController extends Controller
     {
         return response()->json([
             'contentVerified' => true,
-            'maintenanceMode' => false,
+            'features' => [
+                'services' => true,
+                'destinations' => true,
+                'studyPrograms' => true,
+                'consultations' => true,
+                'contact' => true,
+            ],
         ]);
     }
 
@@ -109,11 +115,11 @@ class PublicController extends Controller
 
     public function createConsultation(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $validated = $request->validate([
             'full_name' => 'required|string|max:255',
             'email' => 'required|email',
             'phone' => 'required|string|max:50',
-            'contact_method' => 'in:email,phone,whatsapp',
+            'contact_method' => 'required|in:email,phone,whatsapp',
             'service_id' => 'nullable|exists:services,id',
             'destination_id' => 'nullable|exists:destinations,id',
             'education_level' => 'nullable|string',
@@ -122,24 +128,20 @@ class PublicController extends Controller
             'privacy_consent' => 'required|boolean',
         ]);
 
-        if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 400);
-        }
-
-        $reference = 'FT-' . date('Y') . '-' . str_pad(rand(0, 9999), 4, '0', STR_PAD_LEFT);
+        $reference = 'FT-' . date('Y') . '-' . strtoupper(Str::random(6));
 
         $consultation = Consultation::create([
             'reference' => $reference,
-            'full_name' => $request->full_name,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'contact_method' => $request->contact_method ?? 'email',
-            'service_id' => $request->service_id,
-            'destination_id' => $request->destination_id,
-            'education_level' => $request->education_level,
-            'message' => $request->message,
-            'preferred_date' => $request->preferred_date,
-            'privacy_consent' => $request->privacy_consent,
+            'full_name' => $validated['full_name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'contact_method' => $validated['contact_method'],
+            'service_id' => $validated['service_id'] ?? null,
+            'destination_id' => $validated['destination_id'] ?? null,
+            'education_level' => $validated['education_level'] ?? null,
+            'message' => $validated['message'] ?? null,
+            'preferred_date' => $validated['preferred_date'] ?? null,
+            'privacy_consent' => $validated['privacy_consent'],
             'status' => 'pending',
             'source' => 'website',
         ]);
@@ -153,7 +155,7 @@ class PublicController extends Controller
 
     public function createContactMessage(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email',
             'phone' => 'nullable|string|max:50',
@@ -161,16 +163,12 @@ class PublicController extends Controller
             'message' => 'required|string',
         ]);
 
-        if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 400);
-        }
-
         $message = ContactMessage::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'subject' => $request->subject,
-            'message' => $request->message,
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'subject' => $validated['subject'],
+            'message' => $validated['message'],
             'status' => 'new',
         ]);
 
