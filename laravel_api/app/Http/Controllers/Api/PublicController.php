@@ -90,7 +90,7 @@ class PublicController extends Controller
     public function serviceDetail($slug)
     {
         $service = Service::where('slug', $slug)->firstOrFail();
-        return response()->json(['item' => $service]);
+        return response()->json(['service' => $service, 'related' => []]);
     }
 
     public function destinations()
@@ -106,7 +106,7 @@ class PublicController extends Controller
     public function destinationDetail($slug)
     {
         $destination = Destination::where('slug', $slug)->firstOrFail();
-        return response()->json(['item' => $destination]);
+        return response()->json(['destination' => $destination, 'relatedServices' => [], 'relatedArticles' => []]);
     }
 
     public function experts()
@@ -122,7 +122,7 @@ class PublicController extends Controller
     public function expertDetail($slug)
     {
         $expert = Expert::where('slug', $slug)->firstOrFail();
-        return response()->json(['item' => $expert]);
+        return response()->json(['expert' => $expert]);
     }
 
     public function testimonials()
