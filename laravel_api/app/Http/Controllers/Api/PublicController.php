@@ -37,6 +37,9 @@ class PublicController extends Controller
                     'description_en' => 'Your trusted partner for study abroad and immigration',
                     'description_fa' => 'شریک قابل اعتماد شما برای تحصیل و مهاجرت',
                     'email' => 'info@applynow.com',
+                    'tagline' => 'Your pathway to global education',
+                    'tagline_fa' => 'مسیر شما به تحصیل جهانی',
+                    'social' => [],
                 ],
                 'hero' => [
                     'title_en' => 'Start Your Journey Today',
@@ -52,6 +55,10 @@ class PublicController extends Controller
                     'description_en' => 'Expert guidance for international students and immigrants',
                     'description_fa' => 'راهنمایی متخصص برای دانشجویان و مهاجران بین‌المللی',
                     'ogImage' => '/og-image.png',
+                ],
+                'footer' => [
+                    'statement_en' => 'Empowering students to achieve their dreams of international education.',
+                    'statement_fa' 'مخصوص دانشجویان برای دستیابی به رویاهای تحصیل در خارج از کشور.',
                 ],
             ],
             'services' => Service::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
