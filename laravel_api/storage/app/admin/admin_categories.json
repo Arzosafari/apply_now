@@ -4,28 +4,29 @@
         "name_en": "Education",
         "name_fa": "آموزش",
         "slug": "education",
-        "sort_order": 1
+        "description_en": "Educational opportunities abroad",
+        "description_fa": "فرصت‌های تحصیلی در خارج از کشور",
+        "sort_order": 1,
+        "published": true
     },
     {
         "id": 2,
         "name_en": "Visa",
         "name_fa": "ویزا",
         "slug": "visa",
-        "sort_order": 2
+        "description_en": "Visa application guidance",
+        "description_fa": "راهنمایی درخواست ویزا",
+        "sort_order": 2,
+        "published": true
     },
     {
         "id": 3,
         "name_en": "Immigration",
         "name_fa": "مهاجرت",
         "slug": "immigration",
-        "sort_order": 3
-    },
-    {
-        "name_en": "Test Category",
-        "name_fa": "????????? ???",
-        "slug": "test-category",
-        "id": 4,
-        "created_at": "2026-12-19T09:57:27.307021Z",
-        "updated_at": "2026-12-19T09:57:27.307119Z"
+        "description_en": "Immigration services",
+        "description_fa": "خدمات مهاجرت",
+        "sort_order": 3,
+        "published": true
     }
 ]
