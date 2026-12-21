@@ -105,16 +105,33 @@ class AuthController extends Controller
     public function upload(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|max:5120', // 5MB max
+            'file' => 'required|file|mimes:jpeg,png,jpg,gif,mp4,webm,ogg|max:51200', // 50MB max for videos
         ]);
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads'), $filename);
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $extension = $file->getClientOriginalExtension();
+            $filename = time() . '_' . uniqid() . '.' . $extension;
+            
+            // Store in appropriate folder
+            if (in_array($extension, ['mp4', 'webm', 'ogg'])) {
+                $directory = public_path('storage/videos');
+                if (!file_exists($directory)) {
+                    mkdir($directory, 0755, true);
+                }
+                $file->move($directory, $filename);
+                $url = '/storage/videos/' . $filename;
+            } else {
+                $directory = public_path('storage/uploads');
+                if (!file_exists($directory)) {
+                    mkdir($directory, 0755, true);
+                }
+                $file->move($directory, $filename);
+                $url = '/storage/uploads/' . $filename;
+            }
 
             return response()->json([
-                'url' => '/uploads/' . $filename,
+                'url' => $url,
             ]);
         }
 

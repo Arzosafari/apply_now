@@ -184,6 +184,7 @@ export function Header({ settings, services, destinations }: HeaderProps) {
     { to: '/experts', label: t('nav.experts') },
     { to: '/study-programs', label: t('nav.studyPrograms'), dropdown: 'study-programs' },
     { to: '/blog', label: t('nav.blog') },
+    { to: '/video-testimonials', label: locale === 'fa' ? 'همراهان ما' : 'Testimonials' },
     { to: '/about', label: t('nav.about') },
     { to: '/contact', label: t('nav.contact') },
   ];

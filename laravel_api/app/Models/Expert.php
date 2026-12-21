@@ -27,4 +27,15 @@ class Expert extends Model
         'languages_en' => 'array',
         'languages_fa' => 'array',
     ];
+
+    protected function getPhotoAttribute($value)
+    {
+        if ($value && str_starts_with($value, '/uploads/')) {
+            return '/storage' . $value;
+        }
+        if ($value && str_starts_with($value, 'http://localhost:4000/uploads/')) {
+            return '/storage' . str_replace('http://localhost:4000', '', $value);
+        }
+        return $value;
+    }
 }

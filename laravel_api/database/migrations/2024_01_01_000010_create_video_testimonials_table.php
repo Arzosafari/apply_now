@@ -11,7 +11,13 @@ return new class extends Migration
         Schema::create('video_testimonials', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('video_url');
+            $table->string('country')->nullable();
+            $table->string('service_en')->nullable();
+            $table->string('service_fa')->nullable();
+            $table->text('description_en')->nullable();
+            $table->text('description_fa')->nullable();
+            $table->string('video_url')->nullable();
+            $table->string('video_file')->nullable();
             $table->text('thumbnail')->nullable();
             $table->boolean('featured')->default(false);
             $table->boolean('published')->default(true);

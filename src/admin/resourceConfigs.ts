@@ -9,6 +9,7 @@ export type AdminFieldType =
   | 'checkbox'
   | 'select'
   | 'image'
+  | 'video'
   | 'lines'
   | 'faqs'
   | 'datetime';
@@ -703,6 +704,39 @@ const studyProgramConfig: ResourceConfig = {
   ],
 };
 
+const videoTestimonialConfig: ResourceConfig = {
+  resource: 'video-testimonials',
+  title: 'Video Testimonials',
+  singular: 'Video Testimonial',
+  description: 'Manage video testimonials from partners and students.',
+  titleField: 'name',
+  searchFields: ['name', 'country'],
+  columns: [
+    { key: 'name', label: 'Name' },
+    { key: 'country', label: 'Country' },
+    { key: 'published', label: 'Published', type: 'boolean' },
+    { key: 'sort_order', label: 'Order', type: 'number' },
+  ],
+  defaultValues: {
+    name: '',
+    country: '',
+    video_url: '',
+    video_file: '',
+    thumbnail: '',
+    published: false,
+    sort_order: 0,
+  },
+  fields: [
+    { name: 'name', label: 'Name', type: 'text', section: 'basics', required: true, span: 2 },
+    { name: 'country', label: 'Country', type: 'text', section: 'basics', span: 2 },
+    { name: 'video_url', label: 'Video URL (YouTube, Vimeo, etc.)', type: 'text', section: 'basics', span: 2, help: 'External video URL (optional if uploading file)' },
+    { name: 'video_file', label: 'Upload video file', type: 'video', section: 'basics', span: 2, help: 'MP4, WebM, OGG (max 50MB)', nullable: true },
+    { name: 'thumbnail', label: 'Thumbnail image', type: 'image', section: 'basics', span: 2, nullable: true },
+    { name: 'published', label: 'Published', type: 'checkbox', section: 'basics' },
+    { name: 'sort_order', label: 'Display order', type: 'number', section: 'basics' },
+  ],
+};
+
 export const resourceConfigs: Record<ResourceName, ResourceConfig> = {
   services: serviceConfig,
   destinations: destinationConfig,
@@ -712,6 +746,7 @@ export const resourceConfigs: Record<ResourceName, ResourceConfig> = {
   categories: categoryConfig,
   faqs: faqConfig,
   testimonials: testimonialConfig,
+  'video-testimonials': videoTestimonialConfig,
   'study-programs': studyProgramConfig,
 };
 

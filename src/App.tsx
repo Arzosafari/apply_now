@@ -26,6 +26,7 @@ import { DAADProgramsPage } from '@/pages/DAADProgramsPage';
 import { DAADProgramDetailPage } from '@/pages/DAADProgramDetailPage';
 import { StudyProgramsPage } from '@/pages/StudyProgramsPage';
 import { StudyProgramDetailPage } from '@/pages/StudyProgramDetailPage';
+import { VideoTestimonialsPage } from '@/pages/VideoTestimonialsPage';
 
 const AdminApp = lazy(() => import('./admin/AdminApp').then((module) => ({ default: module.AdminApp })));
 
@@ -58,6 +59,7 @@ const publicPages = [
   { path: 'daad-programs/:slug', element: <DAADProgramDetailPage /> },
   { path: 'study-programs', element: <StudyProgramsPage /> },
   { path: 'study-programs/:slug', element: <StudyProgramDetailPage /> },
+  { path: 'video-testimonials', element: <VideoTestimonialsPage /> },
   { path: 'privacy-policy', element: <LegalPage slug="privacy-policy" /> },
   { path: 'terms-and-conditions', element: <LegalPage slug="terms-and-conditions" /> },
   { path: 'payment/success', element: <PaymentSuccessPage /> },

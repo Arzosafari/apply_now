@@ -24,6 +24,7 @@ import {
   Star,
   Tags,
   Users,
+  Video,
   X,
 } from 'lucide-react';
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -55,6 +56,7 @@ const groups = [
       { to: '/admin/categories', label: 'Categories', icon: Tags },
       { to: '/admin/faqs', label: 'FAQs', icon: CircleHelp },
       { to: '/admin/testimonials', label: 'Testimonials', icon: Star },
+      { to: '/admin/video-testimonials', label: 'Video Testimonials', icon: Video },
     ],
   },
   {

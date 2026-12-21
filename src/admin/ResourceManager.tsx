@@ -12,6 +12,7 @@ import {
   Search,
   Trash2,
   Upload,
+  Video,
   X,
 } from 'lucide-react';
 import type { ArticleCategory } from '@shared/types';
@@ -146,6 +147,79 @@ function ImageField({
         ref={inputRef}
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif"
+        className="hidden"
+        onChange={(event) => void upload(event.target.files?.[0])}
+      />
+    </div>
+  );
+}
+
+function VideoField({
+  field,
+  value,
+  onChange,
+}: {
+  field: AdminField;
+  value: unknown;
+  onChange: (value: string) => void;
+}) {
+  const a = useAdminTranslation();
+  const { locale } = useLocale();
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const url = typeof value === 'string' ? value : '';
+
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    setUploading(true);
+    setError('');
+    try {
+      const result = await adminApi.upload(file);
+      onChange(result.url);
+    } catch (caught) {
+      setError(errorMessage(caught, locale));
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = '';
+    }
+  };
+
+  return (
+    <div>
+      <div className="flex gap-3">
+        <div className="grid h-20 w-28 shrink-0 place-items-center overflow-hidden rounded-lg border border-dashed border-[#cdd9e6] bg-[#f8fbfe]">
+          {url ? (
+            <Video size={22} className="text-[#9eb0c2]" />
+          ) : (
+            <Upload size={22} className="text-[#9eb0c2]" />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => inputRef.current?.click()} disabled={uploading}>
+              {uploading ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
+              {uploading ? a("Uploading…") : a("Upload video")}
+            </button>
+            {url && (
+              <button type="button" className="btn btn-outline btn-sm text-red-600" onClick={() => onChange('')}>{a(" Remove ")}</button>
+            )}
+          </div>
+          <input
+            className="admin-input mt-2 w-full"
+            value={url}
+            onChange={(event) => onChange(event.target.value)}
+            placeholder={a("/storage/videos/video.mp4 or https://…")}
+            aria-label={`${a(field.label)} URL`}
+          />
+          <p className="mt-1 text-[0.6rem] text-[#98a7b7]">{a("MP4, WebM, OGG · maximum 50 MB")}</p>
+          {error && <p className="field-error mt-1">{error}</p>}
+        </div>
+      </div>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="video/mp4,video/webm,video/ogg"
         className="hidden"
         onChange={(event) => void upload(event.target.files?.[0])}
       />
@@ -329,11 +403,16 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const payload: FormData = {};
-      for (const field of config.fields) payload[field.name] = toPayloadValue(field, form[field.name]);
+      const payload: Record<string, unknown> = {};
+      
+      for (const field of config.fields) {
+        payload[field.name] = toPayloadValue(field, form[field.name]);
+      }
+      
       if (!payload.published_at && payload.status !== 'published') {
         // Drafts may have no publication date.
       }
+      
       if (editing) return adminApi.update<Record<string, unknown>>(config.resource, Number(editing.id), payload);
       return adminApi.create<Record<string, unknown>>(config.resource, payload);
     },
@@ -566,6 +645,8 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
                           </label>
                         ) : field.type === 'image' ? (
                           <ImageField field={field} value={value} onChange={(next) => setField(field, next)} />
+                        ) : field.type === 'video' ? (
+                          <VideoField field={field} value={value} onChange={(next) => setField(field, next)} />
                         ) : field.type === 'faqs' ? (
                           <FaqsEditor value={value} onChange={(next) => setField(field, next)} />
                         ) : field.type === 'select' ? (
@@ -674,6 +755,9 @@ export function ResourceManager({ config }: { config: ResourceConfig }) {
                 const value = viewing[field.name];
                 if (field.type === 'image' && typeof value === 'string') {
                   return <div key={field.name} className="sm:col-span-2"><p className="text-xs font-semibold text-muted">{a(field.label)}</p><img className="mt-2 max-h-48 max-w-full rounded-lg object-contain" src={value} alt={a(field.label)} /></div>;
+                }
+                if (field.type === 'video' && typeof value === 'string') {
+                  return <div key={field.name} className="sm:col-span-2"><p className="text-xs font-semibold text-muted">{a(field.label)}</p><video controls className="mt-2 max-h-48 max-w-full rounded-lg" src={value} /></div>;
                 }
                 const display = field.type === 'money' ? (Number(value) / 100).toFixed(2) : Array.isArray(value) ? value.map((entry) => typeof entry === 'object' && entry ? Object.values(entry).join(' — ') : String(entry)).join('\n') : typeof value === 'boolean' ? a(value ? 'Yes' : 'No') : a(String(value));
                 return <div key={field.name} className={field.span === 2 || display.length > 120 ? 'sm:col-span-2' : ''}><p className="text-xs font-semibold text-muted">{a(field.label)}</p><p className="mt-1 whitespace-pre-wrap break-words text-sm text-navy">{display || '—'}</p></div>;

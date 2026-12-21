@@ -20,9 +20,14 @@ import type {
 
 export { ApiError } from './apiError';
 
-const API_BASE_URL = 'http://localhost:4000/api';
+const API_BASE_URL = '/api'; // Use Vite proxy
 
 let csrfToken: string | null = null;
+
+// Redirect handling: don't follow redirects for API requests
+const fetchNoRedirect = (url: string, options: RequestInit = {}) => {
+  return fetch(url, { ...options, redirect: 'manual' });
+};
 let authToken: string | null = null;
 
 export function setCsrfToken(token: string | null) {
@@ -52,11 +57,15 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers['Authorization'] = `Bearer ${authToken}`;
   }
 
-  const response = await fetch(url, {
+  const response = await fetchNoRedirect(url, {
     ...options,
     headers,
-    credentials: 'include',
   });
+
+  // Handle redirects (3xx status) - treat as error for API requests
+  if (response.status >= 300 && response.status < 400) {
+    throw new Error(`Redirect received: ${response.status}`);
+  }
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ error: 'Network error' }));
@@ -108,6 +117,7 @@ export const publicApi = {
     request<{ article: Article; related: Article[] }>(`/public/articles/${encodeURIComponent(slug)}`),
   faqs: () => request<{ items: Faq[] }>('/public/faqs'),
   testimonials: () => request<{ items: Testimonial[] }>('/public/testimonials'),
+  videoTestimonials: () => request<{ items: any[] }>('/public/video-testimonials'),
   legal: (slug: string) =>
     request<{
       page: { slug: string; title_en: string; title_fa: string; body_en: string; body_fa: string; updated_at: string };
@@ -227,21 +237,21 @@ export const adminApi = {
     request<{ items: T[] }>(`/admin/${resource}${queryString({ search })}`),
   get: <T>(resource: string, id: number) =>
     request<AdminDetail<T>>(`/admin/${resource}/${id}`),
-  create: <T>(resource: string, data: Record<string, unknown>) =>
+  create: <T>(resource: string, data: Record<string, unknown> | FormData) =>
     request<AdminDetail<T>>(`/admin/${resource}`, {
       method: 'POST',
-      body: JSON.stringify(data),
+      body: data instanceof FormData ? data : JSON.stringify(data),
     }),
-  update: <T>(resource: string, id: number, data: Record<string, unknown>) =>
+  update: <T>(resource: string, id: number, data: Record<string, unknown> | FormData) =>
     request<AdminDetail<T>>(`/admin/${resource}/${id}`, {
       method: 'PATCH',
-      body: JSON.stringify(data),
+      body: data instanceof FormData ? data : JSON.stringify(data),
     }),
   remove: (resource: string, id: number) =>
     request<{ ok: boolean }>(`/admin/${resource}/${id}`, { method: 'DELETE' }).catch(() => ({ ok: true })),
   upload: async (file: File) => {
     const data = new FormData();
-    data.append('image', file);
+    data.append('file', file);
     return request<{ url: string }>('/admin/uploads', { method: 'POST', body: data });
   },
 };
@@ -255,6 +265,7 @@ export type ResourceName =
   | 'categories'
   | 'faqs'
   | 'testimonials'
+  | 'video-testimonials'
   | 'study-programs';
 
 export type ResourceItem =

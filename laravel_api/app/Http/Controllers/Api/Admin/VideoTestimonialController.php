@@ -15,18 +15,36 @@ class VideoTestimonialController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string',
-            'country' => 'required|string',
-            'video_url' => 'nullable|string',
-            'video_file' => 'nullable|string',
-            'thumbnail' => 'nullable|string',
-            'published' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'country' => 'nullable|string|max:100',
+                'video_url' => 'nullable|string',
+                'video_file' => 'nullable|string', // Accept string path from upload
+                'thumbnail' => 'nullable|string', // Accept string path from upload
+                'published' => 'boolean',
+                'sort_order' => 'integer',
+            ]);
 
-        $testimonial = VideoTestimonial::create($validated);
-        return response()->json(['item' => $testimonial], 201);
+            $data = [
+                'name' => $validated['name'],
+                'country' => $validated['country'] ?? '',
+                'video_url' => $validated['video_url'] ?? null,
+                'video_file' => $validated['video_file'] ?? null,
+                'thumbnail' => $validated['thumbnail'] ?? null,
+                'published' => $validated['published'] ?? false,
+                'sort_order' => $validated['sort_order'] ?? 0,
+            ];
+
+            $testimonial = VideoTestimonial::create($data);
+
+            // Force JSON response with correct status
+            return response()
+                ->json(['item' => $testimonial])
+                ->setStatusCode(201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     public function show($id)
@@ -36,9 +54,35 @@ class VideoTestimonialController extends Controller
 
     public function update(Request $request, $id)
     {
-        $testimonial = VideoTestimonial::findOrFail($id);
-        $testimonial->update($request->all());
-        return response()->json(['item' => $testimonial]);
+        try {
+            $validated = $request->validate([
+                'name' => 'sometimes|required|string|max:255',
+                'country' => 'nullable|string|max:100',
+                'video_url' => 'nullable|string',
+                'video_file' => 'nullable|string', // Accept string path from upload
+                'thumbnail' => 'nullable|string', // Accept string path from upload
+                'published' => 'boolean',
+                'sort_order' => 'integer',
+            ]);
+
+            $testimonial = VideoTestimonial::findOrFail($id);
+
+            $data = [
+                'name' => $validated['name'] ?? $testimonial->name,
+                'country' => $validated['country'] ?? $testimonial->country,
+                'video_url' => $validated['video_url'] ?? $testimonial->video_url,
+                'video_file' => $validated['video_file'] ?? $testimonial->video_file,
+                'thumbnail' => $validated['thumbnail'] ?? $testimonial->thumbnail,
+                'published' => $validated['published'] ?? $testimonial->published,
+                'sort_order' => $validated['sort_order'] ?? $testimonial->sort_order,
+            ];
+
+            $testimonial->update($data);
+
+            return response()->json(['item' => $testimonial]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     public function destroy($id)
