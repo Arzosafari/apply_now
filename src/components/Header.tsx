@@ -276,18 +276,34 @@ export function Header({ settings, services, destinations }: HeaderProps) {
                 )}
                 {item.dropdown === 'destinations' && (
                   <div id="nav-dropdown-destinations" className="dropdown-panel" data-open={activeDropdown === 'destinations' ? 'true' : undefined} role="group" aria-label={t('nav.destinations')}>
-                    {destinations.map((destination) => (
-                      <LocalLink
-                        key={destination.id}
-                        to={`/destinations/${destination.slug}`}
-                        className="dropdown-item"
-                      >
-                        <span className="flag-badge !h-5 !w-7">
-                          {destination.flag ? <img src={destination.flag} alt="" width="28" height="20" loading="lazy" /> : <span aria-hidden="true">{destination.country_code}</span>}
-                        </span>
-                        <span>{locale === 'fa' ? destination.name_fa : destination.name_en}</span>
-                      </LocalLink>
-                    ))}
+                    {destinations.map((destination) => {
+                      // Handle image paths - use as-is since they're already relative
+                      const imageUrl = destination.image;
+
+                      return (
+                        <LocalLink
+                          key={destination.id}
+                          to={`/destinations/${destination.slug}`}
+                          className="dropdown-item"
+                        >
+                          <span className="dropdown-icon">
+                            {imageUrl ? (
+                              <img
+                                src={imageUrl}
+                                alt=""
+                                width="28"
+                                height="20"
+                                loading="lazy"
+                                className="rounded object-cover"
+                              />
+                            ) : (
+                              <Globe2 size={16} />
+                            )}
+                          </span>
+                          <span>{locale === 'fa' ? destination.name_fa : destination.name_en}</span>
+                        </LocalLink>
+                      );
+                    })}
                     <div className="divider my-1" />
                     <LocalLink to="/destinations" className="dropdown-item font-semibold">
                       <span className="dropdown-icon">

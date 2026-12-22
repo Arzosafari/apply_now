@@ -112,14 +112,23 @@ export function StudyProgramsPage() {
   // Fetch programs on mount and when country filter changes
   useEffect(() => {
     setLoading(true);
-    const url = countryFilter === 'all' 
-      ? 'http://localhost:4000/api/public/study-programs'
-      : `http://localhost:4000/api/public/study-programs?country=${countryFilter}`;
-    
+    const url = countryFilter === 'all'
+      ? '/api/public/study-programs'
+      : `/api/public/study-programs?country=${countryFilter}`;
+
     fetch(url)
       .then(res => res.json())
       .then(data => {
-        setPrograms(data.items || []);
+        // Process image paths - use external URLs as-is, convert local paths
+        const processedPrograms = (data.items || []).map((program: StudyProgram) => ({
+          ...program,
+          image: program.image
+            ? (program.image.startsWith('http')
+                ? program.image // Use external URLs directly
+                : `http://localhost:4000${program.image}`) // Convert local paths
+            : '/images/university.jpg', // Fallback image
+        }));
+        setPrograms(processedPrograms);
         setLoading(false);
       })
       .catch(err => {

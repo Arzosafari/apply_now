@@ -11,6 +11,10 @@ use App\Models\VideoTestimonial;
 use App\Models\StudyProgram;
 use App\Models\Consultation;
 use App\Models\ContactMessage;
+use App\Models\FaqQuestion;
+use App\Models\OfficialFaq;
+use App\Models\Article;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -107,7 +111,7 @@ class PublicController extends Controller
             'experts' => Expert::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
             'faqs' => [],
             'testimonials' => Testimonial::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
-            'categories' => [],
+            'categories' => Category::where('published', true)->orderBy('sort_order')->orderBy('id')->get(),
             'articles' => [
                 [
                     'id' => 1,
@@ -277,42 +281,48 @@ class PublicController extends Controller
 
     public function createConsultation(Request $request)
     {
-        $validated = $request->validate([
-            'full_name' => 'required|string|max:255',
-            'email' => 'required|email',
-            'phone' => 'required|string|max:50',
-            'contact_method' => 'required|in:email,phone,whatsapp',
-            'service_id' => 'nullable|exists:services,id',
-            'destination_id' => 'nullable|exists:destinations,id',
-            'education_level' => 'nullable|string',
-            'message' => 'nullable|string',
-            'preferred_date' => 'nullable|date',
-            'privacy_consent' => 'required|boolean',
-        ]);
+        try {
+            $validated = $request->validate([
+                'full_name' => 'required|string|max:255',
+                'email' => 'required|email',
+                'phone' => 'required|string|max:50',
+                'contact_method' => 'required|in:email,phone,whatsapp',
+                'service_id' => 'nullable|exists:services,id',
+                'destination_id' => 'nullable|exists:destinations,id',
+                'education_level' => 'nullable|string',
+                'message' => 'nullable|string',
+                'preferred_date' => 'nullable|date',
+                'privacy_consent' => 'required|boolean',
+            ]);
 
-        $reference = 'FT-' . date('Y') . '-' . strtoupper(Str::random(6));
+            $reference = 'FT-' . date('Y') . '-' . strtoupper(Str::random(6));
 
-        $consultation = Consultation::create([
-            'reference' => $reference,
-            'full_name' => $validated['full_name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'],
-            'contact_method' => $validated['contact_method'],
-            'service_id' => $validated['service_id'] ?? null,
-            'destination_id' => $validated['destination_id'] ?? null,
-            'education_level' => $validated['education_level'] ?? null,
-            'message' => $validated['message'] ?? null,
-            'preferred_date' => $validated['preferred_date'] ?? null,
-            'privacy_consent' => $validated['privacy_consent'],
-            'status' => 'pending',
-            'source' => 'website',
-        ]);
+            $consultation = Consultation::create([
+                'reference' => $reference,
+                'full_name' => $validated['full_name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+                'contact_method' => $validated['contact_method'],
+                'service_id' => $validated['service_id'] ?? null,
+                'destination_id' => $validated['destination_id'] ?? null,
+                'education_level' => $validated['education_level'] ?? null,
+                'message' => $validated['message'] ?? null,
+                'preferred_date' => $validated['preferred_date'] ?? null,
+                'privacy_consent' => $validated['privacy_consent'],
+                'status' => 'pending',
+                'source' => 'website',
+            ]);
 
-        return response()->json([
-            'id' => $consultation->id,
-            'reference' => $consultation->reference,
-            'message' => 'Your consultation request has been received.',
-        ], 201);
+            return response()->json([
+                'id' => $consultation->id,
+                'reference' => $consultation->reference,
+                'message' => 'Your consultation request has been received.',
+            ], 201);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     public function createContactMessage(Request $request)
@@ -342,127 +352,17 @@ class PublicController extends Controller
 
     public function articles()
     {
-        return response()->json([
-            'items' => [
-                [
-                    'id' => 1,
-                    'title_en' => 'Study in Germany',
-                    'title_fa' => 'تحصیل در آلمان',
-                    'slug' => 'study-germany',
-                    'excerpt_en' => 'Learn about studying in Germany',
-                    'excerpt_fa' => 'در مورد تحصیل در آلمان بدانید',
-                    'content_en' => 'Full article content about studying in Germany...',
-                    'content_fa' => 'محتوای کامل مقاله در مورد تحصیل در آلمان...',
-                    'image' => '/images/destination-germany.jpg',
-                    'published' => true,
-                    'status' => 'published',
-                    'featured' => true,
-                    'category_id' => 1,
-                    'category_name_en' => 'Education',
-                    'category_name_fa' => 'آموزش',
-                    'category_slug' => 'education',
-                    'author' => null,
-                    'reading_minutes' => 5,
-                    'published_at' => null,
-                    'seo_title_en' => 'Study in Germany',
-                    'seo_title_fa' => 'تحصیل در آلمان',
-                    'seo_description_en' => 'Guide to studying in Germany',
-                    'seo_description_fa' => 'راهنمای تحصیل در آلمان',
-                    'created_at' => now()->toISOString(),
-                ],
-                [
-                    'id' => 2,
-                    'title_en' => 'Canada Visa Guide',
-                    'title_fa' => 'راهنمای ویزای کانادا',
-                    'slug' => 'canada-visa-guide',
-                    'excerpt_en' => 'Complete guide to Canadian visa application',
-                    'excerpt_fa' => 'راهنمای کامل درخواست ویزای کانادا',
-                    'content_en' => 'Full content about Canada visa application...',
-                    'content_fa' => 'محتوای کامل در مورد درخواست ویزای کانادا...',
-                    'image' => '/images/destination-canada.jpg',
-                    'published' => true,
-                    'status' => 'published',
-                    'featured' => false,
-                    'category_id' => 2,
-                    'category_name_en' => 'Visa',
-                    'category_name_fa' => 'ویزا',
-                    'category_slug' => 'visa',
-                    'author' => null,
-                    'reading_minutes' => 8,
-                    'published_at' => null,
-                    'seo_title_en' => 'Canada Visa Guide',
-                    'seo_title_fa' => 'راهنمای ویزای کانادا',
-                    'seo_description_en' => 'How to apply for Canadian visa',
-                    'seo_description_fa' => 'چگونه برای ویزای کانادا درخواست دهید',
-                    'created_at' => now()->toISOString(),
-                ],
-            ],
-            'total' => 2,
-        ]);
+        $articles = Article::where('published', true)
+            ->orderBy('published_at', 'desc')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json(['items' => $articles, 'total' => $articles->count()]);
     }
 
     public function articleDetail($slug)
     {
-        $articles = [
-            [
-                'id' => 1,
-                'title_en' => 'Study in Germany',
-                'title_fa' => 'تحصیل در آلمان',
-                'slug' => 'study-germany',
-                'excerpt_en' => 'Learn about studying in Germany',
-                'excerpt_fa' => 'در مورد تحصیل در آلمان بدانید',
-                'content_en' => 'Full article content about studying in Germany...',
-                'content_fa' => 'محتوای کامل مقاله در مورد تحصیل در آلمان...',
-                'image' => '/images/destination-germany.jpg',
-                'published' => true,
-                'status' => 'published',
-                'featured' => true,
-                'category_id' => 1,
-                'category_name_en' => 'Education',
-                'category_name_fa' => 'آموزش',
-                'category_slug' => 'education',
-                'author' => null,
-                'reading_minutes' => 5,
-                'published_at' => null,
-                'seo_title_en' => 'Study in Germany',
-                'seo_title_fa' => 'تحصیل در آلمان',
-                'seo_description_en' => 'Guide to studying in Germany',
-                'seo_description_fa' => 'راهنمای تحصیل در آلمان',
-                'created_at' => now()->toISOString(),
-            ],
-            [
-                'id' => 2,
-                'title_en' => 'Canada Visa Guide',
-                'title_fa' => 'راهنمای ویزای کانادا',
-                'slug' => 'canada-visa-guide',
-                'excerpt_en' => 'Complete guide to Canadian visa application',
-                'excerpt_fa' => 'راهنمای کامل درخواست ویزای کانادا',
-                'content_en' => 'Full content about Canada visa application...',
-                'content_fa' => 'محتوای کامل در مورد درخواست ویزای کانادا...',
-                'image' => '/images/destination-canada.jpg',
-                'published' => true,
-                'status' => 'published',
-                'featured' => false,
-                'category_id' => 2,
-                'category_name_en' => 'Visa',
-                'category_name_fa' => 'ویزا',
-                'category_slug' => 'visa',
-                'author' => null,
-                'reading_minutes' => 8,
-                'published_at' => null,
-                'seo_title_en' => 'Canada Visa Guide',
-                'seo_title_fa' => 'راهنمای ویزای کانادا',
-                'seo_description_en' => 'How to apply for Canadian visa',
-                'seo_description_fa' => 'چگونه برای ویزای کانادا درخواست دهید',
-                'created_at' => now()->toISOString(),
-            ],
-        ];
-
-        $article = collect($articles)->firstWhere('slug', $slug);
-
-        if (!$article) {
-            return response()->json(['error' => 'Not found'], 404);
-        }
+        $article = Article::where('slug', $slug)->where('published', true)->firstOrFail();
 
         return response()->json([
             'article' => $article,
@@ -472,27 +372,48 @@ class PublicController extends Controller
 
     public function faqs()
     {
-        return response()->json([
-            'items' => [
-                [
-                    'id' => 1,
-                    'question_en' => 'How do I apply?',
-                    'question_fa' => 'چگونه درخواست دهم؟',
-                    'answer_en' => 'Fill out the application form and submit required documents.',
-                    'answer_fa' => 'فرم درخواست را پر کنید و مدارک مورد نیاز را ارسال کنید.',
-                    'sort_order' => 1,
-                ],
-                [
-                    'id' => 2,
-                    'question_en' => 'What documents do I need?',
-                    'question_fa' => 'چه مدارکی نیاز دارم؟',
-                    'answer_en' => 'You will need your passport, academic transcripts, and language test scores.',
-                    'answer_fa' => 'شما به پاسپورت، ریز نمرات تحصیلی و نمرات آزمون زبان نیاز دارید.',
-                    'sort_order' => 2,
-                ],
-            ],
-            'total' => 2,
+        $faqs = OfficialFaq::where('published', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json(['items' => $faqs]);
+    }
+
+    public function submitFaqQuestion(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'question' => 'required|string|max:1000',
+            'category' => 'nullable|string|in:general,study,student-visa,work-visa,immigration,pricing,payments',
+            'parent_id' => 'nullable|exists:faq_questions,id',
         ]);
+
+        $parentId = $validated['parent_id'] ?? null;
+        $question = FaqQuestion::create([
+            'name' => $validated['name'],
+            'question' => $validated['question'],
+            'category' => $validated['category'] ?? 'general',
+            'parent_id' => $parentId,
+            'is_answer' => $parentId ? true : false,
+            'published' => false, // Questions are visible by default, answers need approval
+        ]);
+
+        return response()->json([
+            'message' => 'Your question has been submitted successfully.',
+            'item' => $question,
+        ], 201);
+    }
+
+    public function publicFaqQuestions()
+    {
+        // Return all questions (not answers) with their replies
+        $questions = FaqQuestion::where('is_answer', false)
+            ->with('replies')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return response()->json(['items' => $questions]);
     }
 
     public function packages()

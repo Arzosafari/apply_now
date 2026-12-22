@@ -60,7 +60,7 @@ export function AdminApp() {
               <Route path="experts" element={<ResourceManager config={resourceConfigs.experts} />} />
               <Route path="articles" element={<ResourceManager config={resourceConfigs.articles} />} />
               <Route path="categories" element={<ResourceManager config={resourceConfigs.categories} />} />
-              <Route path="faqs" element={<ResourceManager config={resourceConfigs.faqs} />} />
+              <Route path="faq-questions" element={<ResourceManager config={resourceConfigs['faq-questions']} />} />
               <Route path="testimonials" element={<ResourceManager config={resourceConfigs.testimonials} />} />
               <Route path="video-testimonials" element={<ResourceManager config={resourceConfigs['video-testimonials']} />} />
               <Route path="study-programs" element={<ResourceManager config={resourceConfigs['study-programs']} />} />

@@ -23,6 +23,10 @@ class Consultation extends Model
         'privacy_consent' => 'boolean',
     ];
 
+    protected $appends = ['service_title_en', 'service_title_fa', 'destination_name_en', 'destination_name_fa'];
+
+    protected $with = ['service', 'destination'];
+
     public function service()
     {
         return $this->belongsTo(Service::class);
@@ -31,5 +35,25 @@ class Consultation extends Model
     public function destination()
     {
         return $this->belongsTo(Destination::class);
+    }
+
+    public function getServiceTitleEnAttribute()
+    {
+        return $this->service ? $this->service->title_en : null;
+    }
+
+    public function getServiceTitleFaAttribute()
+    {
+        return $this->service ? $this->service->title_fa : null;
+    }
+
+    public function getDestinationNameEnAttribute()
+    {
+        return $this->destination ? $this->destination->name_en : null;
+    }
+
+    public function getDestinationNameFaAttribute()
+    {
+        return $this->destination ? $this->destination->name_fa : null;
     }
 }

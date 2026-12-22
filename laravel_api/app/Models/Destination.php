@@ -64,12 +64,14 @@ class Destination extends Model
 
     protected function getImageAttribute($value)
     {
+        // If image is stored in Laravel storage, return storage path
         if ($value && str_starts_with($value, '/uploads/')) {
-            return '/storage' . $value;
+            return $value;
         }
         if ($value && str_starts_with($value, 'http://localhost:4000/uploads/')) {
-            return '/storage' . str_replace('http://localhost:4000', '', $value);
+            return str_replace('http://localhost:4000', '', $value);
         }
+        // For images in the frontend public folder, return as-is
         return $value;
     }
 }

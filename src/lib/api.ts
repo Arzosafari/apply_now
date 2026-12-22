@@ -263,10 +263,9 @@ export type ResourceName =
   | 'experts'
   | 'articles'
   | 'categories'
-  | 'faqs'
-  | 'testimonials'
   | 'video-testimonials'
-  | 'study-programs';
+  | 'study-programs'
+  | 'faq-questions';
 
 export type ResourceItem =
   | Service
@@ -274,8 +273,6 @@ export type ResourceItem =
   | Package
   | Expert
   | Article
-  | ArticleCategory
-  | Faq
-  | Testimonial;
+  | ArticleCategory;
 
 export type PublicSettings = SiteSettings;

@@ -118,17 +118,16 @@ export function ConsultationPage() {
     setServerError('');
     try {
       const response = await publicApi.submitConsultation({
-        fullName: form.fullName.trim(),
+        full_name: form.fullName.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        contactMethod: form.contactMethod,
-        serviceId: form.serviceId ? Number(form.serviceId) : null,
-        destinationId: form.destinationId ? Number(form.destinationId) : null,
-        educationLevel: form.educationLevel || null,
+        contact_method: form.contactMethod,
+        service_id: form.serviceId ? Number(form.serviceId) : null,
+        destination_id: form.destinationId ? Number(form.destinationId) : null,
+        education_level: form.educationLevel || null,
         message: form.message.trim() || null,
-        preferredDate: form.preferredDate || null,
-        privacyConsent: true,
-        website: form.website,
+        preferred_date: form.preferredDate || null,
+        privacy_consent: true,
       });
       void queryClient.invalidateQueries({ queryKey: ['admin-consultations'] });
       void queryClient.invalidateQueries({ queryKey: ['admin-stats'] });

@@ -35,8 +35,23 @@ class ExpertController extends Controller
 
     public function update(Request $request, $id)
     {
+        $validated = $request->validate([
+            'slug' => 'required|string|unique:experts,slug,' . $id,
+            'name' => 'required|string',
+            'role_en' => 'required|string',
+            'role_fa' => 'required|string',
+            'expertise_en' => 'nullable|string',
+            'expertise_fa' => 'nullable|string',
+            'bio_en' => 'nullable|string',
+            'bio_fa' => 'nullable|string',
+            'photo' => 'nullable|string',
+            'years_experience' => 'nullable|integer',
+            'published' => 'boolean',
+            'sort_order' => 'integer',
+        ]);
+
         $expert = Expert::findOrFail($id);
-        $expert->update($request->all());
+        $expert->update($validated);
         return response()->json(['item' => $expert]);
     }
 

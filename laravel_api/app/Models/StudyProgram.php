@@ -95,12 +95,7 @@ class StudyProgram extends Model
 
     protected function getImageAttribute($value)
     {
-        if ($value && str_starts_with($value, '/uploads/')) {
-            return '/storage' . $value;
-        }
-        if ($value && str_starts_with($value, 'http://localhost:4000/uploads/')) {
-            return '/storage' . str_replace('http://localhost:4000', '', $value);
-        }
+        // Return the image path as-is, the frontend will handle the full URL
         return $value;
     }
 }

@@ -54,13 +54,22 @@ export function StudyProgramDetailPage() {
   useEffect(() => {
     if (!slug) return;
 
-    fetch(`http://localhost:4000/api/public/study-programs/${slug}`)
+    fetch(`/api/public/study-programs/${slug}`)
       .then(res => {
         if (!res.ok) throw new Error('Program not found');
         return res.json();
       })
       .then(data => {
-        setProgram(data.item);
+        // Process image path - use external URLs as-is, convert local paths
+        const program = data.item;
+        if (program?.image) {
+          if (!program.image.startsWith('http')) {
+            program.image = `http://localhost:4000${program.image}`;
+          }
+        } else {
+          program.image = '/images/university.jpg'; // Fallback image
+        }
+        setProgram(program);
         setLoading(false);
       })
       .catch(err => {

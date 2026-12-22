@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "question_en": "How do I apply?",
+        "question_fa": "چگونه درخواست دهم؟",
+        "answer_en": "Fill out the application form and submit required documents.",
+        "answer_fa": "فرم درخواست را پر کنید و مدارک مورد نیاز را ارسال کنید.",
+        "category": "general",
+        "sort_order": 1,
+        "published": true
+    },
+    {
+        "id": 2,
+        "question_en": "What documents do I need?",
+        "question_fa": "چه مدارکی نیاز دارم؟",
+        "answer_en": "You will need your passport, academic transcripts, and proof of language proficiency.",
+        "answer_fa": "شما به پاسپورت، ریز نمرات تحصیلی و مدرک زبان نیاز دارید.",
+        "category": "documents",
+        "sort_order": 2,
+        "published": true
+    }
+]

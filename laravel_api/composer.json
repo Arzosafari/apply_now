@@ -4,8 +4,8 @@
     "description": "Apply Now API - Laravel Backend",
     "require": {
         "php": "^8.2",
-        "laravel/framework": "^10.0",
-        "doctrine/dbal": "^3.0"
+        "doctrine/dbal": "*",
+        "laravel/framework": "^10.0"
     },
     "autoload": {
         "psr-4": {

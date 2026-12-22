@@ -12,6 +12,11 @@ use App\Http\Controllers\Api\Admin\StudyProgramController;
 use App\Http\Controllers\Api\Admin\ConsultationController;
 use App\Http\Controllers\Api\Admin\ContactMessageController;
 use App\Http\Controllers\Api\Admin\PlaceholderController;
+use App\Http\Controllers\Api\Admin\FaqQuestionController;
+use App\Http\Controllers\Api\Admin\OfficialFaqController;
+use App\Http\Controllers\Api\Admin\ArticleController;
+use App\Http\Controllers\Api\Admin\CategoryController;
+use App\Http\Controllers\Api\Admin\LegalController;
 
 // Public API
 Route::prefix('public')->group(function () {
@@ -30,6 +35,8 @@ Route::prefix('public')->group(function () {
     Route::get('/articles', [PublicController::class, 'articles']); // Placeholder
     Route::get('/articles/{slug}', [PublicController::class, 'articleDetail']); // Placeholder
     Route::get('/faqs', [PublicController::class, 'faqs']); // Placeholder
+    Route::get('/faq-questions', [PublicController::class, 'publicFaqQuestions']);
+    Route::post('/faq-question', [PublicController::class, 'submitFaqQuestion']);
     Route::post('/consultations', [PublicController::class, 'createConsultation']);
     Route::post('/contact', [PublicController::class, 'createContactMessage']);
 });
@@ -51,14 +58,16 @@ Route::prefix('admin')->group(function () {
     Route::apiResource('consultations', ConsultationController::class)->except(['store']);
     Route::apiResource('messages', ContactMessageController::class)->except(['store']);
     Route::apiResource('contact-messages', ContactMessageController::class)->except(['store']); // Alias for frontend compatibility
+    Route::apiResource('faq-questions', FaqQuestionController::class);
+    Route::apiResource('official-faqs', OfficialFaqController::class);
+    Route::apiResource('faqs', OfficialFaqController::class); // Use official-faqs controller for faqs route
     Route::get('/payments', [AuthController::class, 'payments']); // Placeholder
     Route::apiResource('packages', PlaceholderController::class); // Placeholder
-    Route::apiResource('articles', PlaceholderController::class); // Placeholder
-    Route::apiResource('categories', PlaceholderController::class); // Placeholder
-    Route::apiResource('faqs', PlaceholderController::class); // Placeholder
-    Route::get('/settings', [AuthController::class, 'settings']); // Placeholder
+    Route::apiResource('articles', ArticleController::class);
+    Route::apiResource('categories', CategoryController::class);
+    Route::get('/settings', [LegalController::class, 'index']);
     Route::put('/settings', [AuthController::class, 'updateSettings']); // Placeholder
-    Route::apiResource('legal', PlaceholderController::class); // Placeholder
+    Route::put('/legal/{slug}', [LegalController::class, 'update']);
     Route::post('/uploads', [AuthController::class, 'upload']);
 });
 

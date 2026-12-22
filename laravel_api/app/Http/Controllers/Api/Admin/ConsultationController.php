@@ -10,7 +10,7 @@ class ConsultationController extends Controller
 {
     public function index()
     {
-        return response()->json(['items' => Consultation::orderBy('created_at', 'desc')->get()]);
+        return response()->json(['items' => Consultation::with(['service', 'destination'])->orderBy('created_at', 'desc')->get()]);
     }
 
     public function show($id)

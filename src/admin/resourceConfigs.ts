@@ -415,6 +415,7 @@ const articleConfig: ResourceConfig = {
     reading_minutes: 5,
     status: 'draft',
     featured: false,
+    published: false,
     published_at: '',
     seo_title_en: '',
     seo_title_fa: '',
@@ -424,6 +425,7 @@ const articleConfig: ResourceConfig = {
   fields: [
     { name: 'slug', label: 'URL slug', type: 'text', section: 'basics', required: true },
     { name: 'status', label: 'Status', type: 'select', section: 'basics', options: [{ value: 'draft', label: 'Draft' }, { value: 'published', label: 'Published' }] },
+    { name: 'published', label: 'Published (visible on blog)', type: 'checkbox', section: 'basics', help: 'Must be checked to appear on the public blog page' },
     { name: 'featured', label: 'Featured article', type: 'checkbox', section: 'basics' },
     { name: 'category_id', label: 'Category', type: 'select', section: 'basics', optionsFrom: 'categories', nullable: true },
     { name: 'author', label: 'Author', type: 'text', section: 'basics' },
@@ -432,10 +434,10 @@ const articleConfig: ResourceConfig = {
     { name: 'image', label: 'Featured image', type: 'image', section: 'basics', span: 2, nullable: true },
     { name: 'title_en', label: 'Title (English)', type: 'text', section: 'en', span: 2, required: true },
     { name: 'title_fa', label: 'Title (Persian)', type: 'text', section: 'fa', span: 2, required: true },
-    { name: 'excerpt_en', label: 'Excerpt (English)', type: 'textarea', section: 'en', rows: 3, span: 2 },
-    { name: 'excerpt_fa', label: 'Excerpt (Persian)', type: 'textarea', section: 'fa', rows: 3, span: 2 },
-    { name: 'content_en', label: 'Article content (English, Markdown)', type: 'markdown', section: 'en', rows: 16, span: 2 },
-    { name: 'content_fa', label: 'Article content (Persian, Markdown)', type: 'markdown', section: 'fa', rows: 16, span: 2 },
+    { name: 'excerpt_en', label: 'Excerpt (English)', type: 'textarea', section: 'en', rows: 3, span: 2, required: true },
+    { name: 'excerpt_fa', label: 'Excerpt (Persian)', type: 'textarea', section: 'fa', rows: 3, span: 2, required: true },
+    { name: 'content_en', label: 'Article content (English, Markdown)', type: 'markdown', section: 'en', rows: 16, span: 2, required: true },
+    { name: 'content_fa', label: 'Article content (Persian, Markdown)', type: 'markdown', section: 'fa', rows: 16, span: 2, required: true },
     ...seoFields(),
   ],
 };
@@ -737,6 +739,40 @@ const videoTestimonialConfig: ResourceConfig = {
   ],
 };
 
+const faqQuestionConfig: ResourceConfig = {
+  resource: 'faq-questions',
+  title: 'FAQ Questions',
+  singular: 'FAQ Question',
+  description: 'Manage user-submitted questions and answers.',
+  titleField: 'question',
+  searchFields: ['name', 'question', 'answer'],
+  columns: [
+    { key: 'name', label: 'Name' },
+    { key: 'question', label: 'Question' },
+    { key: 'category', label: 'Category' },
+    { key: 'answer', label: 'Answer' },
+    { key: 'published', label: 'Published', type: 'boolean' },
+  ],
+  defaultValues: {
+    name: '',
+    question: '',
+    answer: '',
+    published: false,
+    parent_id: null,
+    is_answer: false,
+    category: 'general',
+  },
+  fields: [
+    { name: 'name', label: 'Name', type: 'text', section: 'basics', required: true, span: 2 },
+    { name: 'question', label: 'Question', type: 'textarea', section: 'basics', rows: 3, span: 2, required: true },
+    { name: 'category', label: 'Category', type: 'select', section: 'basics', options: ['general', 'study', 'student-visa', 'work-visa', 'immigration', 'pricing', 'payments'], required: true },
+    { name: 'answer', label: 'Answer', type: 'textarea', section: 'basics', rows: 5, span: 2, help: 'Admin answer for user questions. Only admin answers are considered official.' },
+    { name: 'published', label: 'Published', type: 'checkbox', section: 'basics', help: 'When published, the admin answer will be visible to all users' },
+    { name: 'parent_id', label: 'Parent Question ID', type: 'number', section: 'basics', help: 'Leave null for main questions, set for replies', nullable: true },
+    { name: 'is_answer', label: 'Is Answer', type: 'checkbox', section: 'basics', help: 'Mark as an answer (reply) to another question' },
+  ],
+};
+
 export const resourceConfigs: Record<ResourceName, ResourceConfig> = {
   services: serviceConfig,
   destinations: destinationConfig,
@@ -744,10 +780,9 @@ export const resourceConfigs: Record<ResourceName, ResourceConfig> = {
   experts: expertConfig,
   articles: articleConfig,
   categories: categoryConfig,
-  faqs: faqConfig,
-  testimonials: testimonialConfig,
   'video-testimonials': videoTestimonialConfig,
   'study-programs': studyProgramConfig,
+  'faq-questions': faqQuestionConfig,
 };
 
 export const resourceSections = sections;
