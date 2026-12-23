@@ -11,7 +11,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { LocalLink, useLocale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { useDialogFocus } from '@/lib/useDialogFocus';
@@ -30,6 +30,8 @@ type NavDropdown = 'services' | 'destinations' | 'study-programs';
 export function Header({ settings, services, destinations }: HeaderProps) {
   const { t, locale, switchLocale } = useLocale();
   const location = useLocation();
+  const navigate = useNavigate();
+  const inAdmin = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
   const [open, setOpen] = useState(false);
   const menuRef = useDialogFocus<HTMLDivElement>(open);
   const [scrolled, setScrolled] = useState(false);
@@ -350,14 +352,26 @@ export function Header({ settings, services, destinations }: HeaderProps) {
           <div className="lang-switch" aria-label={t('nav.language')}>
             <button
               type="button"
-              onClick={() => locale !== 'en' && switchLocale()}
+              onClick={() => {
+                const path = location.pathname;
+                const bare = path === '/fa' ? '/' : path.startsWith('/fa/') ? path.slice(3) : path;
+                const target = `/` + (bare === '/' ? '' : bare);
+                try { localStorage.setItem('faratech_lang', 'en'); } catch {}
+                window.location.href = target + location.search + location.hash;
+              }}
               aria-pressed={locale === 'en'}
             >
               EN
             </button>
             <button
               type="button"
-              onClick={() => locale !== 'fa' && switchLocale()}
+              onClick={() => {
+                const path = location.pathname;
+                const bare = path === '/fa' ? '/' : path.startsWith('/fa/') ? path.slice(3) : path;
+                const target = `/fa` + (bare === '/' ? '' : bare);
+                try { localStorage.setItem('faratech_lang', 'fa'); } catch {}
+                window.location.href = target + location.search + location.hash;
+              }}
               aria-pressed={locale === 'fa'}
             >
               FA
@@ -376,9 +390,14 @@ export function Header({ settings, services, destinations }: HeaderProps) {
 
         <div className="mobile-header-actions">
           <button
-            type="button"
             className="mobile-language icon-btn"
-            onClick={switchLocale}
+            onClick={() => {
+              const path = location.pathname;
+              const bare = path === '/fa' ? '/' : path.startsWith('/fa/') ? path.slice(3) : path;
+              const target = locale === 'fa' ? `/` + (bare === '/' ? '' : bare) : `/fa` + (bare === '/' ? '' : bare);
+              try { localStorage.setItem('faratech_lang', locale === 'fa' ? 'en' : 'fa'); } catch {}
+              window.location.href = target + location.search + location.hash;
+            }}
             aria-label={t(locale === 'fa' ? 'nav.switchToEnglish' : 'nav.switchToPersian')}
             title={t(locale === 'fa' ? 'nav.switchToEnglish' : 'nav.switchToPersian')}
           >
@@ -424,8 +443,11 @@ export function Header({ settings, services, destinations }: HeaderProps) {
                   <button
                     type="button"
                     onClick={() => {
-                      if (locale !== 'en') switchLocale();
-                      setOpen(false);
+                      const path = location.pathname;
+                      const bare = path === '/fa' ? '/' : path.startsWith('/fa/') ? path.slice(3) : path;
+                      const target = `/` + (bare === '/' ? '' : bare);
+                      try { localStorage.setItem('faratech_lang', 'en'); } catch {}
+                      window.location.href = target + location.search + location.hash;
                     }}
                     aria-pressed={locale === 'en'}
                   >
@@ -434,8 +456,11 @@ export function Header({ settings, services, destinations }: HeaderProps) {
                   <button
                     type="button"
                     onClick={() => {
-                      if (locale !== 'fa') switchLocale();
-                      setOpen(false);
+                      const path = location.pathname;
+                      const bare = path === '/fa' ? '/' : path.startsWith('/fa/') ? path.slice(3) : path;
+                      const target = `/fa` + (bare === '/' ? '' : bare);
+                      try { localStorage.setItem('faratech_lang', 'fa'); } catch {}
+                      window.location.href = target + location.search + location.hash;
                     }}
                     aria-pressed={locale === 'fa'}
                   >

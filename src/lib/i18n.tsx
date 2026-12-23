@@ -534,11 +534,9 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [adminLocale, setAdminLocale] = useState<Locale>(() => {
-    try { return localStorage.getItem('faratech_lang') === 'en' ? 'en' : 'fa'; } catch { return 'fa'; }
-  });
+  const [adminLocale, setAdminLocale] = useState<Locale>('fa');
   const inAdmin = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
-  const locale: Locale = inAdmin ? adminLocale : location.pathname === '/en' || location.pathname.startsWith('/en/') ? 'en' : 'fa';
+  const locale: Locale = inAdmin ? adminLocale : location.pathname.startsWith('/fa') ? 'fa' : 'en';
   const isRtl = locale === 'fa';
 
   useEffect(() => {
@@ -570,17 +568,18 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     };
     const switchLocale = () => {
       const path = location.pathname;
-      setAdminLocale(locale === 'fa' ? 'en' : 'fa');
+      const next: Locale = locale === 'fa' ? 'en' : 'fa';
+      console.log('switchLocale called - current locale:', locale, 'next locale:', next, 'path:', path);
+      setAdminLocale(next);
       if (inAdmin) {
-        const next: Locale = locale === 'fa' ? 'en' : 'fa';
         try { window.localStorage.setItem('faratech_lang', next); } catch { /* URL/session remains usable */ }
-        setAdminLocale(next);
         return;
       }
       const bare = path === '/fa' ? '/' : path.startsWith('/fa/') ? path.slice(3) : path;
-      const target = locale === 'fa' ? bare || '/' : `/fa${bare === '/' ? '' : bare}`;
+      const target = next === 'en' ? bare || '/' : `/fa${bare === '/' ? '' : bare}`;
+      console.log('Switching to target:', target);
       try {
-        window.localStorage.setItem('faratech_lang', locale === 'fa' ? 'en' : 'fa');
+        window.localStorage.setItem('faratech_lang', next);
       } catch {
         // Storage can be disabled; the URL remains the source of truth.
       }

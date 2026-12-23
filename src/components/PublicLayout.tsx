@@ -59,7 +59,7 @@ export function PublicLayout() {
       })();
       const initialLanguage = preference === 'en' || preference === 'fa'
         ? preference
-        : data.settings.general?.defaultLanguage || 'en';
+        : 'fa'; // Default to Persian
       if (initialLanguage === 'fa') {
         navigate(`/fa${search}${hash}`, { replace: true });
       }

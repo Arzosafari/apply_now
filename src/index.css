@@ -724,6 +724,11 @@ img {
   box-shadow: 0 2px 7px rgba(9, 38, 74, 0.1);
 }
 
+.desktop-actions {
+  pointer-events: auto !important;
+  z-index: 100 !important;
+}
+
 .mobile-consultation,
 .mobile-consultation-compact,
 .mobile-header-actions,
